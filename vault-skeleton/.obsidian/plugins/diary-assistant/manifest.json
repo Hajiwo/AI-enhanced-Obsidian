@@ -1,0 +1,9 @@
+{
+  "id": "diary-assistant",
+  "name": "日记助手",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A chat panel that writes your diary from what you tell it and what you did in the vault, finds your current tasks, and keeps a profile. Uses Gemini through 插件管理.",
+  "author": "dong",
+  "isDesktopOnly": true
+}

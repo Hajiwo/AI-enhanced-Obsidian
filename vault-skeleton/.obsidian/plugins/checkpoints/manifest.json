@@ -1,0 +1,9 @@
+{
+  "id": "checkpoints",
+  "name": "断点日志",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A page of its own for checkpoints.md: where each topic stopped and what comes next. ⌘⇧S records a checkpoint from anywhere; the date is filled in.",
+  "author": "dong",
+  "isDesktopOnly": false
+}

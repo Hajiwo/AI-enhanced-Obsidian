@@ -1,0 +1,9 @@
+{
+  "id": "sandbox",
+  "name": "交互沙盒",
+  "version": "0.2.0",
+  "minAppVersion": "1.5.0",
+  "description": "```sandbox 代码块在笔记里运行成可交互的小页面（p5.js、Three.js、Matter.js、Plotly、lil-gui 滑块），跟随 Obsidian 主题；⌘⇧K 选「交互演示」可以让 Claude 写一个。",
+  "author": "dong",
+  "isDesktopOnly": false
+}

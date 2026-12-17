@@ -1,0 +1,9 @@
+{
+  "id": "claude-mirror",
+  "name": "Claude 对话镜像",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "在右侧栏实时显示 Claude 桌面版（Claude Code）的对话，只读，不调用 AI、不花 token。默认跟随最新的会话，也可以固定一个。",
+  "author": "dong",
+  "isDesktopOnly": true
+}

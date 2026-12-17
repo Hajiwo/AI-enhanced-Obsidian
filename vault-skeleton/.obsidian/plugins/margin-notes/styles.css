@@ -1,0 +1,368 @@
+/* One colour per annotation type, shared by markers, cards and callouts. */
+.margin-note,
+.mn-card {
+  --mn-color: var(--text-faint);
+}
+
+.mn-type-question { --mn-color: var(--color-orange); }
+.mn-type-idea { --mn-color: var(--color-yellow); }
+.mn-type-note { --mn-color: var(--color-blue); }
+.mn-type-missing { --mn-color: var(--text-error); }
+.is-answered { --mn-color: var(--color-purple); }
+.is-resolved { --mn-color: var(--color-green); }
+
+/* Marker in the note: dotted underline plus a small badge at the top right. */
+.margin-note {
+  cursor: pointer;
+}
+
+.margin-note-text {
+  border-bottom: 1.5px dotted var(--mn-color);
+  border-radius: 2px;
+  transition: background-color 0.15s;
+}
+
+.margin-note:hover .margin-note-text,
+.margin-note.is-focused .margin-note-text {
+  background: color-mix(in srgb, var(--mn-color) 16%, transparent);
+}
+
+.margin-note.is-resolved .margin-note-text {
+  border-bottom-style: solid;
+  border-bottom-color: color-mix(in srgb, var(--mn-color) 45%, transparent);
+}
+
+.margin-note-badge {
+  display: inline-flex;
+  margin-left: 1px;
+  vertical-align: super;
+  color: var(--mn-color);
+  line-height: 1;
+  user-select: none;
+}
+
+.margin-note-badge svg {
+  width: 0.78em;
+  height: 0.78em;
+  stroke-width: 2.4;
+}
+
+.margin-note.is-icon .margin-note-badge {
+  vertical-align: baseline;
+  margin: 0 2px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mn-color) 14%, transparent);
+}
+
+.margin-note.is-icon .margin-note-badge svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.margin-note.is-icon.is-focused .margin-note-badge,
+.margin-note.is-icon:hover .margin-note-badge {
+  background: color-mix(in srgb, var(--mn-color) 28%, transparent);
+}
+
+.margin-note.is-flash .margin-note-text,
+.margin-note.is-icon.is-flash .margin-note-badge {
+  animation: mn-flash 1.3s ease-out;
+}
+
+/* Sidebar */
+.margin-notes-view {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.mn-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.mn-file {
+  margin-bottom: 6px;
+  font-weight: var(--font-semibold);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mn-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mn-tab {
+  height: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.mn-tab.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.mn-add {
+  margin-left: auto;
+}
+
+.mn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 10px 40px;
+}
+
+.mn-empty {
+  padding: 16px 12px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.mn-card {
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--mn-color);
+  border-radius: 6px;
+  background: var(--background-primary);
+  transition: box-shadow 0.15s;
+}
+
+.mn-card.is-focused {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mn-color) 60%, transparent);
+}
+
+.mn-card.is-resolved {
+  opacity: 0.7;
+}
+
+.mn-card.is-orphan {
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+.mn-card.is-flash {
+  animation: mn-flash 1.3s ease-out;
+}
+
+.mn-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--font-ui-smaller);
+}
+
+.mn-chip {
+  flex: none;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 4px;
+  color: var(--mn-color);
+  cursor: pointer;
+}
+
+.mn-chip:hover {
+  background: var(--background-modifier-hover);
+}
+
+.mn-chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mn-quote {
+  flex: 1;
+  min-width: 0;
+  padding: 1px 0 1px 6px;
+  border-left: 2px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mn-quote.is-link {
+  cursor: pointer;
+}
+
+.mn-quote.is-link:hover {
+  color: var(--text-normal);
+}
+
+.mn-status {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mn-color) 16%, transparent);
+  color: var(--mn-color);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mn-more {
+  flex: none;
+  padding: 0 2px;
+}
+
+.mn-ask {
+  flex: none;
+  padding: 0 2px;
+  color: var(--color-purple);
+}
+
+.mn-ask.is-asking svg {
+  animation: mn-spin 1.2s linear infinite;
+}
+
+.mn-asking {
+  margin-top: 6px;
+  color: var(--color-purple);
+  font-size: var(--font-ui-smaller);
+}
+
+.mn-ask-all {
+  margin-left: auto;
+  color: var(--color-purple);
+}
+
+.mn-ask-all + .mn-add {
+  margin-left: 0;
+}
+
+@keyframes mn-spin {
+  to { transform: rotate(360deg); }
+}
+
+.mn-title {
+  width: 100%;
+  margin-top: 6px;
+  padding: 2px 0;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-weight: var(--font-semibold);
+  font-size: var(--font-ui-medium);
+}
+
+.mn-body {
+  margin-top: 2px;
+  font-size: var(--font-ui-small);
+  cursor: text;
+}
+
+.mn-body > :first-child { margin-top: 0; }
+.mn-body > :last-child { margin-bottom: 0; }
+
+.mn-placeholder {
+  color: var(--text-faint);
+}
+
+.mn-textarea {
+  width: 100%;
+  min-height: 3em;
+  resize: none;
+  overflow: hidden;
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+
+.mn-missing {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* The companion note's callouts */
+.callout[data-callout="idea"] {
+  --callout-color: var(--color-yellow-rgb);
+  --callout-icon: lucide-lightbulb;
+}
+
+.callout[data-callout="claude"] {
+  --callout-color: var(--color-purple-rgb);
+  --callout-icon: lucide-sparkles;
+}
+
+.callout[data-callout="claude"][data-callout-metadata^="ask-"] {
+  opacity: 0.6;
+}
+
+.callout[data-callout-metadata~="已回答"] {
+  --callout-color: var(--color-purple-rgb);
+}
+
+.callout[data-callout-metadata~="已解决"] {
+  --callout-color: var(--color-green-rgb);
+  --callout-icon: lucide-circle-check;
+  opacity: 0.75;
+}
+
+@keyframes mn-flash {
+  0%, 30% { background-color: color-mix(in srgb, var(--mn-color) 35%, transparent); }
+  100% { background-color: transparent; }
+}
+
+.margin-notes-instruct textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.margin-notes-instruct-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.margin-notes-instruct-hint {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.margin-notes-instruct-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.margin-notes-instruct-modes button.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.margin-notes-instruct-modehint {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* ↻ 重新生成 on finished Claude results */
+.callout[data-callout="claude"] > .callout-title { align-items: center; }
+.margin-notes-regen {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--font-ui-smaller); color: var(--text-faint); opacity: 0; transition: opacity .15s;
+  padding: 2px 6px; height: auto; background: transparent; box-shadow: none;
+}
+.margin-notes-regen svg { width: 14px; height: 14px; }
+.callout[data-callout="claude"]:hover > .callout-title .margin-notes-regen { opacity: 1; }
+.margin-notes-regen:hover { color: var(--text-accent); }

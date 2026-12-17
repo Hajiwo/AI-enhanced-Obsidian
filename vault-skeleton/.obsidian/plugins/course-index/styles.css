@@ -1,0 +1,488 @@
+.course-index-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.course-index-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-index-icon {
+  display: inline-flex;
+}
+
+.course-index-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.course-index-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.course-index-bar.is-busy .course-index-status {
+  color: var(--color-purple);
+}
+
+.course-index-hint {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.course-index-bar.topic-bar {
+  border: 1px dashed transparent;
+  border-radius: var(--radius-m);
+  padding: 6px 8px;
+}
+
+.course-index-bar.topic-bar.is-drop {
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}
+
+/* Breadcrumbs */
+.idx-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--font-ui-small); color: var(--text-muted); }
+.idx-crumb { color: var(--text-muted); text-decoration: none; }
+.idx-crumb:hover { color: var(--text-accent); }
+.idx-crumb-sep { opacity: 0.5; }
+.idx-crumb-here { color: var(--text-normal); font-weight: var(--font-semibold); }
+
+/* The Children list is the source of the page; keep it folded and quiet. */
+.callout[data-callout="list"] {
+  --callout-color: var(--color-base-50-rgb, 128, 128, 128);
+  --callout-icon: lucide-list;
+  opacity: 0.75;
+}
+
+/* Note sources */
+.ci-source-row { font-size: var(--font-ui-small); color: var(--text-muted); margin: 2px 0; word-break: break-all; }
+.ci-source-path { font-size: var(--font-ui-smaller); color: var(--text-faint); }
+.view-action.ci-busy { animation: ci-pulse 1.2s ease-in-out infinite; color: var(--text-accent); }
+@keyframes ci-pulse { 50% { opacity: .35; } }
+.view-action.ci-no-source { opacity: .55; }
+.view-action.ci-no-source:hover { opacity: 1; }
+
+
+/* ---- Index pages: an open table of contents ------------------------------------------------
+   Groups on the left, what is in them on the right. No boxes: space and type do the work. */
+.idx-page:not(.idx-hub-page) { --file-line-width: 58rem; }
+
+/* The page header replaces the inline title, the properties, the nav line and a "# Title". */
+.idx-page:has(.idx-view) .inline-title,
+.idx-page .is-live-preview .cm-line:has(~ .cm-preview-code-block .block-language-index),
+.idx-page:not(.idx-show-source) .is-live-preview .cm-line:has(~ .cm-preview-code-block .block-language-topic) {
+  display: none;
+}
+/* Obsidian's own show-properties rule is more specific, so this one needs !important. */
+.idx-page:has(.idx-view):not(.idx-show-source) .metadata-container { display: none !important; }
+.idx-page.idx-show-source:has(.idx-view) .metadata-container { display: var(--metadata-display-editing, block) !important; }
+
+/* The Children list is hidden until 编辑 shows it. */
+.idx-page:not(.idx-show-source) .is-live-preview .cm-embed-block:has(.callout[data-callout="list"]),
+.idx-page:not(.idx-show-source) .is-live-preview .cm-line:has(+ .cm-embed-block .callout[data-callout="list"]),
+.idx-page:not(.idx-show-source) .is-live-preview .cm-line.HyperMD-header:has(+ .cm-line + .cm-embed-block .callout[data-callout="list"]) {
+  display: none;
+}
+/* Reading view measures its sections by position, so there they collapse instead of disappearing. */
+.idx-page:not(.idx-show-source) .markdown-preview-section > div:is(
+  :has(> .callout[data-callout="list"]), :has(> h2[data-heading="Children"]),
+  :is(.el-p, .el-h1):has(~ div > :is(.block-language-index, .block-language-topic))) {
+  visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; overflow: hidden;
+}
+
+/* No frame or hover edit button around the rendered page. */
+.idx-page .cm-preview-code-block:has(.idx-view) { border: none !important; box-shadow: none !important; background: none !important; }
+/* Obsidian's </> (edit block) button sits at the block's top right, right on 新建 / 编辑 / 资源.
+   On a drawn index it's hidden (编辑 → 原文 shows the text); while the text is shown it moves into the
+   left margin, clear of the page's tools. Newer Obsidian wraps it in .embed-actions. */
+.cm-preview-code-block:has(.idx-view) > :is(.edit-block-button, .embed-actions) { right: auto !important; left: -2.4rem !important; }
+.workspace-leaf-content:not(.idx-show-source) .cm-preview-code-block:has(.idx-view) > :is(.edit-block-button, .embed-actions) { display: none !important; }
+/* Another plugin indents text by its heading level; here everything starts at the page's edge. */
+.idx-page:has(.idx-view) .is-live-preview .cm-content > [style*="left:"] { left: 0 !important; width: 100% !important; }
+.idx-page:has(.idx-view) .markdown-preview-sizer > div { padding-left: 0 !important; margin-left: 0 !important; }
+
+.idx-view { container-type: inline-size; }
+.course-index-bar.topic-bar { display: block; padding: 0; border: none; border-radius: 0; }
+.course-index-bar.topic-bar.is-drop { outline: 2px dashed var(--interactive-accent); outline-offset: 10px; background: none; }
+
+.toc {
+  --toc-serif: "Iowan Old Style", Charter, "Songti SC", "Noto Serif SC", Georgia, serif;
+  --toc-ink: var(--h1-color, var(--text-normal));
+  font-family: Inter, "Helvetica Neue", "PingFang SC", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-normal);
+  white-space: normal;
+}
+/* The theme spaces out everything under a Chinese interface (:lang(zh)). */
+.idx-view.toc.toc, .idx-view.toc :not(.toc-name) { letter-spacing: 0; }
+.toc a { font-weight: inherit; color: inherit; text-decoration: none; background: none; }
+.toc a:hover { color: var(--text-accent); text-decoration: none; }
+.toc :is(a, button):focus-visible { outline: 2px solid var(--text-accent); outline-offset: 3px; box-shadow: none; }
+
+/* Header */
+.toc-head { margin-bottom: 2.6rem; }
+.toc-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.toc-top .idx-crumbs { font-size: inherit; }
+.toc-top :is(.idx-crumb-here, .idx-crumb-sep:nth-last-child(2)) { display: none; }
+.toc-tools { display: flex; gap: 1.4rem; margin-left: auto; }
+.toc button.toc-tool { display: inline; height: auto; padding: 0.15rem 0; border: none; border-radius: 0; background: none; box-shadow: none; font: inherit; color: var(--text-muted); cursor: pointer; }
+.toc button.toc-tool:hover { color: var(--text-accent); }
+.toc button.toc-tool.is-call { color: var(--text-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.toc-edit-on, .idx-show-source .toc-edit-off { display: none; }
+.idx-show-source .toc-edit-on { display: inline; color: var(--text-accent); }
+.idx-view.toc .toc-name { margin-top: 1.5rem; font: 900 clamp(2.1rem, 6cqi, 3.2rem)/1.2 var(--toc-serif); letter-spacing: -0.015em; color: var(--toc-ink); text-wrap: balance; }
+.toc-lead { margin-top: 0.5rem; max-width: 40rem; color: var(--text-muted); }
+.toc-facts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.7rem; color: var(--text-muted); }
+.toc-facts:empty { display: none; }
+.toc-busy { color: var(--text-accent); }
+.toc-empty { color: var(--text-muted); }
+
+/* Groups */
+.toc-group { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 2.5rem; padding: 1.9rem 0; border-top: 1px solid var(--background-modifier-border); }
+.toc-group.is-plain { grid-template-columns: minmax(0, 1fr); }
+.toc .toc-group-name { font: 900 1.05rem/1.65 var(--toc-serif); color: var(--text-muted); overflow-wrap: anywhere; }
+.toc-list { display: grid; gap: 1.7rem 2.5rem; }
+.toc-list.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.toc-list.is-two .is-note .toc-meta { display: none; }
+.toc-list.is-two > .is-area { grid-column: 1 / -1; }
+.toc-status { flex: none; font-size: 0.82rem; color: var(--text-muted); }
+.toc-status.is-on-going { color: var(--text-accent); }
+
+/* Entries */
+.toc-item-head { display: flex; align-items: baseline; gap: 0.9rem; }
+.toc a.toc-title { min-width: 0; font: 900 1.2rem/1.4 var(--toc-serif); color: var(--toc-ink); overflow-wrap: anywhere; }
+.toc a.toc-title:hover { color: var(--text-accent); }
+.toc-item.is-missing a.toc-title { color: var(--text-muted); }
+.toc-meta { font-size: 0.82rem; color: var(--text-muted); }
+.toc-item-head .toc-meta { flex: none; margin-left: auto; }
+.toc-desc { margin-top: 0.2rem; max-width: 40rem; color: var(--text-muted); text-wrap: pretty; }
+.toc-kids { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; margin-top: 0.45rem; }
+.toc a.toc-kid { color: var(--text-normal); }
+.toc a.toc-kid.is-more { color: var(--text-muted); }
+.toc a.toc-kid:hover { color: var(--text-accent); }
+.toc-lectures { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; margin-top: 0.45rem; font-size: 0.82rem; color: var(--text-muted); }
+.toc-ticks { display: flex; flex-wrap: wrap; gap: 3px; }
+.toc-ticks span { width: 4px; height: 13px; border-radius: 1px; background: var(--background-modifier-border-hover); }
+.toc-ticks span.is-on { background: var(--interactive-accent); }
+
+/* Finished or stopped work: one quiet run of links. */
+.toc-group.is-quiet .toc-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.6rem; padding-top: 0.1rem; }
+.toc-group.is-quiet a.toc-kid { color: var(--text-muted); }
+.toc-group.is-quiet a.toc-kid:hover { color: var(--text-accent); }
+
+/* Home */
+.toc-year { display: flex; align-items: center; gap: 1rem; margin-top: 1.6rem; font-size: 0.82rem; color: var(--text-muted); }
+.toc-year-line { flex: 1; height: 2px; background: var(--background-modifier-border); }
+.toc-year-line > div { height: 100%; background: var(--interactive-accent); }
+.toc-home { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 2.5rem 4rem; }
+.toc-home .toc-group { padding: 0.9rem 0 0; border: none; }
+.toc-home .toc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; }
+.toc-home .toc-list > .is-area { grid-column: auto; }
+.toc-recent { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.95rem; padding-top: 1.05rem; }
+.toc-recent-name { display: block; line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@container (max-width: 640px) {
+  .toc-group { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; padding: 1.5rem 0; }
+  .toc-home { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 460px) {
+  .toc-list.is-two, .toc-home .toc-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Arranging: the same groups as short rows that can be moved. */
+.arr-hint { margin: -1.2rem 0 1.6rem; color: var(--text-muted); }
+.toc .arr-group:not(.is-plain) { grid-template-columns: 15rem minmax(0, 1fr); gap: 0 1.5rem; }
+.toc .arr-group { padding: 1.3rem 0; background: var(--background-primary); }
+.arr-side { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; }
+.arr-side .toc-status { flex-basis: 100%; padding-left: 1.9rem; }
+.arr-none { padding: 0.25rem 0 0 1.9rem; color: var(--text-muted); }
+.toc input.arr-name {
+  flex: 1; min-width: 0; height: 2rem; padding: 0 0.35rem; border: 1px solid transparent; border-radius: 4px; background: none; box-shadow: none;
+  font: 900 1.05rem/1.65 var(--toc-serif); color: var(--toc-ink); text-overflow: ellipsis;
+}
+.toc input.arr-name:hover { border-color: var(--background-modifier-border-hover); }
+.toc input.arr-name:focus { border-color: var(--text-accent); box-shadow: none; }
+.toc button.arr-button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 2rem; padding: 0; border: none; border-radius: 4px; background: none; box-shadow: none; color: var(--text-muted); cursor: pointer; }
+.toc button.arr-button:hover { color: var(--text-accent); }
+.toc button.arr-button svg { width: 15px; height: 15px; }
+.toc button.arr-grip { cursor: grab; touch-action: none; }
+.arr-list { min-height: 2.2rem; }
+.arr-list:empty { display: flex; align-items: center; padding: 0 0.6rem; border: 1px dashed var(--background-modifier-border-hover); border-radius: 4px; color: var(--text-muted); }
+.arr-list:empty::before { content: attr(data-empty); }
+.arr-row { display: flex; align-items: center; gap: 0.4rem; min-height: 2.2rem; padding: 0 0.3rem; border-radius: 4px; cursor: grab; user-select: none; -webkit-user-select: none; }
+.arr-row:hover { background: var(--background-modifier-hover); }
+.arr-title { flex: 1; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.arr.is-dragging, .arr.is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.arr.is-dragging .arr-row:not(.is-dragged) { background: none; }
+.arr-row.is-dragged { background: color-mix(in srgb, var(--interactive-accent) 18%, var(--background-primary)); }
+.toc .arr-group.is-dragged { background: color-mix(in srgb, var(--interactive-accent) 10%, var(--background-primary)); }
+.toc button.arr-add { display: inline-flex; align-items: center; gap: 0.4rem; height: auto; margin-top: 0.4rem; padding: 0.4rem 0; border: none; background: none; box-shadow: none; font: inherit; color: var(--text-accent); cursor: pointer; }
+.arr-add span { display: inline-flex; }
+.arr-add svg { width: 15px; height: 15px; }
+.toc button.toc-tool:disabled { opacity: 0.45; color: var(--text-muted); cursor: default; }
+.idx-show-source .toc button.toc-source { color: var(--text-accent); }
+.toc-home .arr-hint { margin: 0.6rem 0 0; }
+.toc-home .arr-group:not(.is-plain) { grid-template-columns: minmax(0, 1fr); }
+.toc-home .arr-group { padding: 0.9rem 0 0; }
+@container (max-width: 640px) {
+  .toc .arr-group:not(.is-plain) { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+}
+
+/* The note's own sections under the page use the same headings. */
+.idx-page:has(.toc) :is(.markdown-rendered h2:not(.cw-title), .cm-line.HyperMD-header-2, .cm-line.HyperMD-header-2 .cm-header-2) {
+  font-family: "Iowan Old Style", Charter, "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--h1-color, var(--text-normal));
+}
+
+/* ---- Information Hub: the front page of the magazine (```index``` with style: hub) -------------
+   Same type and rules as snippets/magazine.css. */
+.idx-hub-page:not(.idx-show-source) { --file-line-width: 1080px; }
+.idx-hub-page .inline-title { display: none; }
+
+/* The note's own text stays behind the page until the pencil shows it. */
+.idx-hub-page:not(.idx-show-source) .is-live-preview .cm-content > :not(:has(.hub)),
+.idx-hub-page:not(.idx-show-source) :is(.mg-outline, .mg-outline-tab, .mg-layer) {
+  display: none !important;
+}
+/* Reading view measures its sections by position, so there they collapse instead of disappearing. */
+.idx-hub-page:not(.idx-show-source) .markdown-preview-section > div:not(:has(.block-language-index), .markdown-preview-pusher) {
+  display: block !important; visibility: hidden; height: 0; min-height: 0; margin: 0 !important; padding: 0 !important; overflow: hidden;
+}
+.idx-hub-page:not(.idx-show-source) .is-live-preview .cm-content { caret-color: transparent; }
+.idx-hub-page:not(.idx-show-source) .is-live-preview :is(.cm-cursorLayer, .cm-vimCursorLayer) { display: none; }
+.idx-hub-page .markdown-preview-sizer > div:has(.hub) { padding-left: 0 !important; }
+
+.hub {
+  --hub-serif: "Iowan Old Style", Charter, "Songti SC", "Noto Serif SC", Georgia, serif;
+  --hub-sans: Inter, "Helvetica Neue", "PingFang SC", sans-serif;
+  --hub-ink: var(--h1-color, var(--text-normal));
+  --hub-accent: var(--text-accent);
+  --hub-rule: var(--background-modifier-border-hover);
+  --hub-gap: 3.2rem;
+  --hub-tint: 26%;
+  font-family: var(--hub-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--text-normal);
+  white-space: normal;
+}
+/* The theme spaces out everything under a Chinese interface (:lang(zh)). */
+.idx-view.hub.hub, .idx-view.hub :not(.hub-name, .hub-spine-title) { letter-spacing: 0; }
+.idx-view.hub .hub-name { letter-spacing: -0.025em; }
+.idx-view.hub .hub-spine-title { letter-spacing: 0.04em; }
+.hub-h { font-family: var(--hub-serif); font-weight: 900; color: var(--hub-ink); }
+:is(.hub-headline, .hub-entry-title) { word-break: keep-all; overflow-wrap: anywhere; }
+.hub a { font-weight: inherit; color: inherit; text-decoration: none; background: none; }
+.hub a:hover { color: var(--hub-accent); text-decoration: none; }
+.theme-light .hub { --hub-tint: 15%; }
+.hub :is(a, button):focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 3px; box-shadow: none; }
+.hub-meta { font-size: 0.82rem; color: var(--text-muted); }
+.hub-empty { margin: 2rem 0; color: var(--text-muted); }
+.hub-section { margin: 0 0 0.6rem; padding: 0.75rem 0; border-top: 3px solid var(--hub-ink); font-size: 1.5rem; line-height: 1.3; }
+
+/* Nameplate */
+.hub-nameplate { border-top: 6px solid var(--hub-ink); }
+.hub .hub-name {
+  padding: 0.16em 0 0.2em;
+  border-bottom: 1px solid var(--hub-ink);
+  font-size: min(calc(98cqi / var(--hub-ems)), 9rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+.hub.is-department .hub-name { font-size: min(calc(98cqi / var(--hub-ems)), 4.6rem); }
+.hub-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 1.6rem; padding: 0.55rem 0; font-size: 0.82rem; color: var(--text-muted); }
+.hub-line .idx-crumbs { flex: none; width: auto; margin: 0; padding: 0; font-size: inherit; }
+.hub-line :is(.idx-crumb-here, .idx-crumb-sep:nth-last-child(2)) { display: none; }
+.hub-facts { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.hub-tools { display: flex; align-items: center; gap: 1.1rem; margin-left: auto; }
+.hub button.hub-tool { height: auto; padding: 0.15rem 0; border: none; border-radius: 0; background: none; box-shadow: none; font: inherit; color: var(--text-muted); cursor: pointer; }
+.hub button.hub-tool:hover { color: var(--hub-accent); }
+.hub-tool.is-icon svg { width: 15px; height: 15px; }
+.idx-show-source .hub-tool.is-icon { color: var(--hub-accent) !important; }
+
+/* Cover story */
+.hub-cover { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem 3rem; margin: 2.2rem 0 var(--hub-gap); }
+.hub-cover:not(:has(.hub-contents)) { grid-template-columns: minmax(0, 1fr); }
+.hub-headline { font-size: clamp(1.9rem, 5.2cqi, 3.5rem); line-height: 1.22; text-wrap: balance; }
+.hub-standfirst { margin: 1.3rem 0 1rem; font: 1.12rem/1.8 var(--hub-serif); color: var(--text-muted); }
+.hub-contents { border-left: 1px solid var(--hub-rule); padding-left: 1.5rem; margin-left: -1.5rem; }
+.hub-contents .hub-item + .hub-item { margin-top: 1.25rem; }
+.hub a.hub-entry { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); }
+.hub-num { font: 900 1.75rem/1 var(--hub-serif); color: var(--hub-accent); }
+.hub-entry-title { font: 900 1.08rem/1.45 var(--hub-serif); color: var(--hub-ink); }
+.hub-entry:hover .hub-entry-title { color: var(--hub-accent); }
+.hub-entry-line { margin-top: 0.2rem; font-size: 0.84rem; line-height: 1.6; color: var(--text-muted); }
+
+/* The shelf: every issue is a spine */
+.hub-back { margin-bottom: 1.2rem; }
+.hub-shelf { display: flex; align-items: flex-end; overflow-x: auto; overflow-y: hidden; padding: 12px 0 0; scroll-padding: 60px; scrollbar-width: thin; }
+.hub-month { flex: none; min-width: 9.5rem; }
+.hub-month:last-child { flex: 1 0 auto; }
+.hub-books { display: flex; align-items: flex-end; gap: 3px; height: 16.6rem; padding-right: 1.6rem; border-bottom: 3px solid var(--hub-ink); }
+.hub-month-name { position: sticky; left: 0; width: max-content; padding: 0.45rem 0 0.6rem; font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
+.hub button.hub-spine {
+  --tint: var(--color-red);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: calc(2.9rem + var(--hub-pages) * 0.07rem);
+  height: 16rem;
+  padding: 1rem 0 0.7rem;
+  border: none;
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--tint) var(--hub-tint), var(--background-secondary));
+  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--tint) 45%, transparent), inset -1px 0 0 color-mix(in srgb, var(--hub-ink) 12%, transparent);
+  color: var(--hub-ink);
+  cursor: pointer;
+  white-space: normal;
+  transition: transform 0.16s ease-out, background-color 0.16s ease-out;
+}
+.hub .hub-spine.is-tint-1 { --tint: var(--color-blue); height: 15.2rem; }
+.hub .hub-spine.is-tint-2 { --tint: var(--color-yellow); height: 16.5rem; }
+.hub .hub-spine.is-tint-3 { --tint: var(--color-green); height: 15.6rem; }
+.hub .hub-spine.is-tint-4 { --tint: var(--color-purple); height: 16.2rem; }
+.hub .hub-spine.is-tint-5 { --tint: var(--color-orange); height: 14.8rem; }
+.hub .hub-spine:is(:hover, :focus-visible) { transform: translateY(-8px); background: color-mix(in srgb, var(--tint) calc(var(--hub-tint) * 1.6), var(--background-secondary)); }
+.hub .hub-spine:focus-visible { outline-offset: -2px; }
+/* The oldest issue leans on its neighbour, as the last book on a half-empty shelf does. */
+.hub-month:last-child .hub-spine:last-child:not(:first-child) { margin-left: 1.05rem; transform: rotate(-4deg); transform-origin: 0 100%; }
+.hub-month:last-child .hub-spine:last-child:not(:first-child):is(:hover, :focus-visible) { transform: translateY(-8px) rotate(-4deg); }
+.hub .hub-spine-title { flex: 1; min-height: 0; max-width: 2.75em; overflow: hidden; writing-mode: vertical-rl; text-align: start; font: 900 0.92rem/1.35 "Songti SC", "Noto Serif SC", var(--hub-serif); }
+.hub-spine-day { width: min-content; font: 0.72rem/1.25 var(--hub-sans); text-align: center; }
+.hub-caption { display: flex; align-items: flex-start; height: 3.4rem; overflow: hidden; font: 1.1rem/1.5 var(--hub-serif); color: var(--text-muted); }
+.hub-caption.is-issue { font-weight: 900; color: var(--hub-ink); }
+
+/* Departments */
+.hub-department { margin-bottom: var(--hub-gap); }
+.hub-department-desc { margin: -0.7rem 0 1.2rem; color: var(--text-muted); }
+.hub-class { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2rem; padding: 1.1rem 0; }
+.hub-class.is-plain { grid-template-columns: minmax(0, 1fr); }
+.hub-class + .hub-class { border-top: 1px solid var(--hub-rule); }
+.hub .hub-class-name { font-size: 1.08rem; line-height: 1.6; color: var(--hub-accent); }
+.hub-articles .hub-item + .hub-item { margin-top: 1.5rem; }
+.hub a.hub-article { font: 900 1.32rem/1.35 var(--hub-serif); color: var(--hub-ink); text-wrap: balance; }
+.hub a.hub-article:hover { color: var(--hub-accent); }
+.hub-article-desc { margin: 0.3rem 0 0.25rem; max-width: 44rem; text-wrap: pretty; }
+
+/* Sources and the closing paragraph */
+.hub-sources { margin-bottom: var(--hub-gap); }
+.hub-directory { columns: 2; column-gap: 3rem; column-rule: 1px solid var(--hub-rule); }
+.hub-source-group { break-inside: avoid; padding-bottom: 1.5rem; }
+.hub-source-title { margin-bottom: 0.35rem; font-size: 1.08rem; line-height: 1.5; }
+.hub-source + .hub-source { margin-top: 0.5rem; }
+.hub-source-name { font-weight: 600; }
+.hub-source-text { color: var(--text-muted); }
+.hub-source-links a + a { margin-left: 0.8rem; }
+.hub a.hub-link { color: var(--hub-accent); }
+.hub a.hub-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hub-about { max-width: 42rem; padding: 1.1rem 0 2rem; border-top: 1px solid var(--hub-ink); font-family: var(--hub-serif); color: var(--text-muted); }
+.hub-about-title { font-size: 1.15rem; line-height: 1.5; }
+.hub-para + .hub-para { margin-top: 0.5rem; }
+
+@container (max-width: 700px) {
+  .hub-cover { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+  .hub-contents { margin: 0; padding: 1.3rem 0 0; border-left: none; border-top: 1px solid var(--hub-rule); }
+  .hub-class { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  .hub-tools { margin-left: 0; }
+}
+@container (max-width: 520px) {
+  .hub-directory { columns: 1; }
+  .hub-facts { gap: 0 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub button.hub-spine { transition: none; }
+  .hub .hub-spine:is(:hover, :focus-visible) { transform: none; }
+  .hub-month:last-child .hub-spine:last-child:not(:first-child):is(:hover, :focus-visible) { transform: rotate(-4deg); }
+}
+
+/* ---- Home background (HomeSky): a painting behind Home, under a veil that keeps the text readable ---- */
+.workspace-leaf-content.has-home-sky > .view-content { position: relative; isolation: isolate; background: transparent; }
+/* The sky sits below everything in the view's own stack, so the view's children keep their own positioning (the margins outline is absolute). */
+.has-home-sky :is(.markdown-source-view, .markdown-reading-view, .markdown-preview-view, .cm-editor, .cm-scroller, .cm-sizer, .cm-contentContainer, .cm-content) { background: transparent !important; }
+.home-sky {
+  --sky-half: calc(min(var(--file-line-width, 50rem), 100%) / 2 + 2.5rem);
+  --sky-col: color-mix(in srgb, var(--background-primary) var(--sky-veil-dark, 82%), transparent);
+  --sky-edge: color-mix(in srgb, var(--background-primary) var(--sky-edge-dark, 22%), transparent);
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: #10245a center / cover no-repeat;
+}
+.theme-light .home-sky { --sky-col: color-mix(in srgb, var(--background-primary) var(--sky-veil-light, 86%), transparent); --sky-edge: color-mix(in srgb, var(--background-primary) var(--sky-edge-light, 30%), transparent); }
+/* Behind an ordinary note: more veil, since there's a page of text over it, including the margins. */
+.home-sky.is-note { --sky-veil-dark: 84%; --sky-edge-dark: 66%; --sky-veil-light: 90%; --sky-edge-light: 80%; }
+.home-sky > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.home-sky::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--sky-edge), var(--sky-col) calc(50% - var(--sky-half)), var(--sky-col) calc(50% + var(--sky-half)), var(--sky-edge));
+}
+@media (max-width: 700px) { .home-sky::after { background: var(--sky-col); } }
+
+/* ---- Resources (资源): the files of an index, in a quiet list under the page head ---- */
+:is(.toc button.toc-tool, .hub button.hub-tool).res-toggle.is-on { color: var(--text-accent); }
+.res-panel { display: none; margin: -1.2rem 0 2.6rem; padding: 0.8rem 0 0.4rem; border-top: 1px solid var(--background-modifier-border); border-bottom: 1px solid var(--background-modifier-border); container-type: inline-size; font-size: 0.9rem; line-height: 1.5; }
+.res-panel.is-open { display: block; }
+.res-panel.is-drop { outline: 2px dashed var(--interactive-accent); outline-offset: 6px; }
+.res-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem; color: var(--text-muted); }
+.res-panel input.res-find { flex: 1 1 9rem; min-width: 8rem; max-width: 15rem; height: auto; padding: 0.15rem 0; border: none; border-bottom: 1px solid var(--background-modifier-border); border-radius: 0; background: transparent; box-shadow: none; font: inherit; color: var(--text-normal); }
+.res-panel input.res-find:focus { border-bottom-color: var(--interactive-accent); box-shadow: none; }
+.res-choice, .res-up, .res-notes { display: inline-flex; align-items: baseline; gap: 0.6rem; white-space: nowrap; }
+.res-notes { align-items: center; gap: 0.35rem; cursor: pointer; }
+.res-notes input { margin: 0; }
+.res-choice-label { color: var(--text-faint); }
+.res-up { margin-left: auto; }
+.res-panel button:is(.res-opt, .res-upload, .res-uses) { height: auto; padding: 0.1rem 0; border: none; border-radius: 0; background: none; box-shadow: none; font: inherit; color: var(--text-muted); cursor: pointer; }
+.res-panel button:is(.res-opt, .res-upload, .res-uses):hover { color: var(--text-accent); }
+.res-panel button.res-opt.is-on { color: var(--text-normal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.res-panel button.res-upload { color: var(--text-accent); }
+.res-panel button.res-opt.is-warn { color: var(--text-error); }
+.res-panel select.res-dest { height: auto; max-width: 11rem; padding-top: 0.1rem; padding-bottom: 0.1rem; font-size: 0.85rem; }
+.res-selbar { display: none; }
+.res-selbar.is-on { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.3rem; margin-top: 0.7rem; color: var(--text-normal); }
+.res-list { margin-top: 0.7rem; max-height: 62vh; overflow-y: auto; overscroll-behavior: contain; }
+.res-empty { padding: 0.5rem 0; color: var(--text-faint); }
+.res-group + .res-group { margin-top: 1rem; }
+.res-group.is-drop { background: var(--background-modifier-hover); }
+.res-group-head { display: flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0; font-weight: 600; color: var(--text-normal); }
+.res-group-count { font-weight: normal; color: var(--text-faint); }
+:is(.res-group-icon, .res-icon) { display: flex; color: var(--text-faint); }
+:is(.res-group-icon, .res-icon) svg { width: 15px; height: 15px; }
+.res-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 0 0.6rem; padding: 0.3rem 0.2rem; border-top: 1px solid var(--background-modifier-border); }
+.res-row.is-selected { background: var(--background-modifier-hover); }
+.res-row .res-check { margin: 0; opacity: 0; }
+.res-row:hover .res-check, .res-panel:has(.res-check:checked) .res-check { opacity: 1; }
+.res-main { min-width: 0; }
+.res-panel a.res-name { color: var(--text-normal); text-decoration: none; overflow-wrap: anywhere; }
+.res-panel a.res-name:hover { color: var(--text-accent); }
+.res-meta { display: flex; flex-wrap: wrap; gap: 0 0.9rem; font-size: 0.8rem; color: var(--text-faint); }
+.res-used { max-width: 13rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; text-align: right; color: var(--text-muted); }
+.res-unused { color: var(--text-faint); }
+.res-panel button.res-uses { font-size: inherit; }
+.res-panel .res-more { padding: 2px; opacity: 0; }
+.res-row:hover .res-more, .res-more:focus-visible { opacity: 1; }
+.res-panel.is-hub .res-group-head { font-family: var(--hub-serif); font-weight: 900; font-size: 1rem; color: var(--hub-ink, var(--text-normal)); }
+.res-panel.is-hub a.res-name { font-family: var(--hub-serif); }
+@container (max-width: 520px) {
+  .res-up { margin-left: 0; }
+  .res-row { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .res-row .res-check { opacity: 1; }
+  .res-panel .res-more { grid-row: 1; grid-column: 4; opacity: 1; }
+  .res-used { grid-row: 2; grid-column: 3; max-width: none; text-align: left; }
+}
+.res-ask-list { margin: 0.4rem 0; padding-left: 1.2rem; color: var(--text-muted); }
+.res-ask-more { color: var(--text-faint); font-size: 0.85em; }
+.res-ask-all { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; color: var(--text-muted); }
+.res-name-input { width: 100%; }
+button.res-undo { margin-left: 0.4rem; }

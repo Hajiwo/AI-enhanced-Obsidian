@@ -1,0 +1,93 @@
+.cw-root { margin: 0.4em 0 1.2em; }
+.cw-head { display: flex; align-items: center; gap: 0.7em; margin-bottom: 0.6em; }
+.cw-head .cw-title { margin: 0; font-size: 1.25em; }
+.cw-summary { color: var(--text-muted); font-size: var(--font-ui-small); }
+.cw-add {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.35em;
+  font-size: var(--font-ui-small); padding: 0.25em 0.7em; height: auto; cursor: pointer;
+}
+.cw-add-icon { display: inline-flex; }
+.cw-add-icon svg { width: 14px; height: 14px; }
+.cw-empty { color: var(--text-muted); font-size: var(--font-ui-small); padding: 0.8em 0; }
+
+.cw-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6em; }
+.cw-card {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  padding: 0.6em 0.8em 0.55em;
+}
+.cw-top { display: flex; align-items: center; gap: 0.4em; min-height: 26px; }
+.cw-name { font-weight: 600; color: var(--text-normal); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.cw-name { cursor: pointer; }
+a.cw-name:hover { color: var(--interactive-accent); text-decoration: underline; }
+.cw-missing { color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.cw-tools { margin-left: auto; display: flex; gap: 2px; opacity: 0; transition: opacity 0.15s; }
+.cw-card:hover .cw-tools, .cw-tools:focus-within { opacity: 1; }
+.cw-icon { padding: 2px; height: auto; background: none; box-shadow: none; }
+.cw-icon svg { width: 14px; height: 14px; }
+.cw-del:hover { color: var(--text-error); }
+
+.cw-row { display: flex; align-items: center; gap: 0.35em; margin-top: 0.45em; }
+.cw-bar {
+  flex: 1; height: 8px; border-radius: 4px; overflow: hidden;
+  background: var(--background-modifier-border);
+}
+.cw-fill { height: 100%; background: var(--interactive-accent); border-radius: 4px; transition: width 0.25s; }
+.cw-card.is-complete .cw-fill { background: var(--color-green); }
+.cw-card.is-complete .cw-name { color: var(--text-muted); }
+.cw-count { font-variant-numeric: tabular-nums; font-size: var(--font-ui-smaller); color: var(--text-muted); min-width: 3.2em; text-align: center; }
+.cw-pct { font-variant-numeric: tabular-nums; font-size: var(--font-ui-smaller); color: var(--text-faint); min-width: 2.6em; text-align: right; }
+.cw-suggest-path { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+
+@media (hover: none) { .cw-tools { opacity: 1; } }
+
+/* checklist */
+.cw-fold { margin-left: -4px; color: var(--text-faint); }
+.cw-note { color: var(--text-muted); }
+.cw-steps { list-style: none; margin: 0.5em 0 0; padding: 0; }
+.cw-step { display: flex; align-items: center; gap: 0.45em; padding: 1px 0; min-height: 24px; }
+.cw-step .task-list-item-checkbox { margin: 0; flex: none; cursor: pointer; }
+.cw-step-text { flex: 1; cursor: text; font-size: var(--font-ui-small); line-height: 1.35; }
+.cw-step.is-done .cw-step-text { color: var(--text-faint); text-decoration: line-through; }
+.cw-step-del { opacity: 0; color: var(--text-faint); }
+.cw-step:hover .cw-step-del { opacity: 1; }
+.cw-step-del:hover { color: var(--text-error); }
+.cw-inline, .cw-add-step {
+  flex: 1; font-size: var(--font-ui-small); height: 24px; padding: 0 6px;
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+}
+.cw-step-new .cw-add-step { border-color: transparent; background: transparent; padding-left: 0; }
+.cw-step-new .cw-add-step:focus { border-color: var(--background-modifier-border-focus); background: var(--background-primary); padding-left: 6px; }
+.cw-plus { display: inline-flex; color: var(--text-faint); width: 13px; justify-content: center; }
+.cw-plus svg { width: 13px; height: 13px; }
+.cw-steps-setting { flex-direction: column; align-items: stretch; gap: 0.5em; }
+.cw-steps-setting textarea { width: 100%; font-size: var(--font-ui-small); }
+@media (hover: none) { .cw-step-del { opacity: 1; } }
+
+/* On Home the board matches the index page around it: open columns, no boxes. */
+.home-page .cw-root { margin: 2.6rem 0 1.5rem; padding-top: 1.9rem; border-top: 1px solid var(--background-modifier-border); container-type: inline-size; }
+.home-page .cw-root, .home-page .cw-root * { letter-spacing: 0; }
+.home-page .cw-head { align-items: baseline; margin-bottom: 1.3rem; }
+.home-page .cw-head .cw-title {
+  padding: 0; border: none; text-transform: none; color: var(--text-muted);
+  font: 900 1.05rem/1.65 "Iowan Old Style", Charter, "Songti SC", "Noto Serif SC", Georgia, serif;
+}
+.home-page .cw-head .cw-title::after { display: none; }
+.home-page .cw-head .cw-note { align-self: center; }
+.home-page button.cw-add { margin-left: 0; padding: 0.15rem 0; border: none; background: none; box-shadow: none; color: var(--text-muted); cursor: pointer; }
+.home-page button.cw-add:hover { color: var(--text-accent); }
+.home-page .cw-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.2rem 3.5rem; }
+.home-page .cw-card { padding: 0; border: none; border-radius: 0; background: none; }
+.home-page .cw-fold { order: 1; margin: 0; }
+.home-page .cw-tools { order: 2; }
+.home-page .cw-name { font: 900 1.2rem/1.4 "Iowan Old Style", Charter, "Songti SC", "Noto Serif SC", Georgia, serif; color: var(--h1-color, var(--text-normal)); }
+.home-page .cw-row { gap: 1rem; margin-top: 0.5rem; }
+.home-page .cw-bar { height: 2px; border-radius: 0; }
+.home-page .cw-fill { border-radius: 0; }
+.home-page .cw-count { min-width: 0; }
+.home-page .cw-pct { display: none; }
+.home-page .cw-steps { margin: 0.8rem 0 0 !important; padding: 0 !important; }
+.home-page .cw-step { align-items: baseline; gap: 0.7rem; margin: 0 !important; padding: 0.22rem 0; }
+.home-page .cw-step .task-list-item-checkbox { position: relative; top: 2px; margin: 0 !important; }
+.home-page .cw-step-text { font-size: 0.95rem; line-height: 1.5; }

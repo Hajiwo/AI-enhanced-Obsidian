@@ -1,0 +1,118 @@
+{
+  "plugins": [
+    {
+      "id": "ai-hub",
+      "name": "插件管理（AI 中枢）",
+      "version": "0.1.0",
+      "description": "自制插件的管理页：启用状态、模型、用量、体检、git 版本保护。"
+    },
+    {
+      "id": "claude-task",
+      "name": "Claude 任务（Claude / Gemini）",
+      "version": "0.4.0",
+      "description": "在 Obsidian 里直接给 Claude 下整理任务（合并索引、移动笔记、改属性…）：Claude 只读地查看笔记库，给出计划；你确认后由 Obsidian 执行（移动会自动更新链接），可以撤销。"
+    },
+    {
+      "id": "claude-mirror",
+      "name": "Claude 对话镜像",
+      "version": "0.1.0",
+      "description": "在右侧栏实时显示 Claude 桌面版（Claude Code）的对话，只读，不调用 AI、不花 token。默认跟随最新的会话，也可以固定一个。"
+    },
+    {
+      "id": "ai-complete",
+      "name": "AI 补全",
+      "version": "0.1.0",
+      "description": "像 VS Code 的 Copilot：停顿一下，Gemini 在光标后用灰字猜你接下来要写的话；Tab 接受，⌥→ 接受一个词，Esc 或继续打字忽略。"
+    },
+    {
+      "id": "diary-assistant",
+      "name": "日记助手",
+      "version": "0.1.0",
+      "description": "A chat panel that writes your diary from what you tell it and what you did in the vault, finds your current tasks, and keeps a profile. Uses Gemini through 插件管理."
+    },
+    {
+      "id": "margin-notes",
+      "name": "侧栏批注",
+      "version": "0.7.0",
+      "description": "选中文字或在空行插入标记，问题和笔记写在右侧侧栏，存到旁边的批注笔记里，不打乱原文结构；桌面版可以让 Claude 回答侧栏问题，或右键「询问 Claude」把回答插在正文里；⌘⇧K 可以自己写指令（重新整理、总结等），结果插在选中段落下面。"
+    },
+    {
+      "id": "margins",
+      "name": "页边大纲与旁注",
+      "version": "0.3.0",
+      "description": "宽屏时用正文两侧的空白：左边是跟随滚动的大纲，点击跳转；右边是旁注，脚注显示在对应句子旁边；「AI互动」让 Claude 读笔记并在页边提出纠错、新视角、反对和追问。"
+    },
+    {
+      "id": "block-link",
+      "name": "引用段落",
+      "version": "0.1.0",
+      "description": "⌘⇧G：搜索其他笔记里的段落或列表项，在光标处插入指向它的链接（自动加块 ID）；⌘Enter 插入嵌入，⌥Enter 插入原文加链接。不调用 AI。"
+    },
+    {
+      "id": "voice-note",
+      "name": "语音批注",
+      "version": "0.1.0",
+      "description": "选中文字后录一段语音，文字右上角出现播放和重新录制按钮。"
+    },
+    {
+      "id": "pdf-float",
+      "name": "浮动 PDF（上半屏）",
+      "version": "0.1.0",
+      "description": "⌘⇧P 把当前笔记关联的 PDF（或最近看的 PDF）显示在窗口上半部分，笔记在下半部分；再按一次收起，页码会记住。"
+    },
+    {
+      "id": "vertical-tabs",
+      "name": "竖排标签页",
+      "version": "1.0.0",
+      "description": "Chrome-style vertical tabs on the left of the editing area: tab groups, pinned tabs, tab search."
+    },
+    {
+      "id": "concept-network",
+      "name": "Concept Network",
+      "version": "0.1.0",
+      "description": "Write each concept once, reference it from every course, and describe how concepts relate."
+    },
+    {
+      "id": "course-index",
+      "name": "课程索引",
+      "version": "0.7.0",
+      "description": "主题文件夹（slides / exercises / notes / others）和固定格式的索引：新建笔记、拖入文件自动识别归类、自动归档；课程索引笔记里的「更新资料」按钮把文件夹里新下载的讲义加进表格并嵌入 PDF；「生成笔记」让本机的 claude -p 按已有笔记的风格给缺笔记的讲写笔记。"
+    },
+    {
+      "id": "code-runner",
+      "name": "运行代码",
+      "version": "0.1.2",
+      "description": "python / shell 代码块下面的「运行」按钮用你的虚拟环境运行代码，结果和 matplotlib 图写进代码块下面的 [!output] callout；终端按钮在 iTerm2 里运行。"
+    },
+    {
+      "id": "sandbox",
+      "name": "交互沙盒",
+      "version": "0.2.0",
+      "description": "```sandbox 代码块在笔记里运行成可交互的小页面（p5.js、Three.js、Matter.js、Plotly、lil-gui 滑块），跟随 Obsidian 主题；⌘⇧K 选「交互演示」可以让 Claude 写一个。"
+    },
+    {
+      "id": "english",
+      "name": "英语词汇本",
+      "version": "0.1.0",
+      "description": "⌘⇧D 快速查词（回车=词典，⌘回车=AI 翻译），自动按词群存进英语笔记；重复查的词标 ⭐；FSRS 间隔复习，复习前 AI 先整理词群。"
+    },
+    {
+      "id": "current-work",
+      "name": "Current work",
+      "version": "0.1.0",
+      "description": "A ```current-work``` block (on Home) lists your tasks: each links to a note, has a workload, and shows a progress bar. Add, edit, delete, and step progress with − / +."
+    },
+    {
+      "id": "checkpoints",
+      "name": "断点日志",
+      "version": "0.1.0",
+      "description": "A page of its own for checkpoints.md: where each topic stopped and what comes next. ⌘⇧S records a checkpoint from anywhere; the date is filled in."
+    },
+    {
+      "id": "note-git",
+      "name": "笔记版本（Note Git）",
+      "version": "1.0.0",
+      "description": "每篇笔记右上角一个 Git 按钮：查看修改差异、保存快照、查看历史版本、一键回滚。"
+    }
+  ]
+}

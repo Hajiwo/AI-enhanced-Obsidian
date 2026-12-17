@@ -1,0 +1,9 @@
+{
+  "id": "claude-task",
+  "name": "Claude 任务（Claude / Gemini）",
+  "version": "0.4.0",
+  "minAppVersion": "1.5.0",
+  "description": "在 Obsidian 里直接给 Claude 下整理任务（合并索引、移动笔记、改属性…）：Claude 只读地查看笔记库，给出计划；你确认后由 Obsidian 执行（移动会自动更新链接），可以撤销。",
+  "author": "dong",
+  "isDesktopOnly": true
+}

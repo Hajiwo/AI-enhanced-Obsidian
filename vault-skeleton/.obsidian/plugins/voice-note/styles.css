@@ -1,0 +1,176 @@
+/* Annotated text: a light accent tint that fills from left to right while playing. */
+.voice-note {
+  --voice-progress: 0%;
+  --voice-tint: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --voice-fill: color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.voice-note-text {
+  padding: 0 2px;
+  border-radius: 3px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-accent) 60%, transparent);
+  background: linear-gradient(to right, var(--voice-fill) var(--voice-progress), var(--voice-tint) var(--voice-progress));
+  cursor: pointer;
+}
+
+.voice-note.is-missing .voice-note-text {
+  border-bottom-color: var(--text-error);
+  background: none;
+}
+
+/* Play / re-record, tucked into the top right of the text. */
+.voice-note-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: 1px;
+  vertical-align: super;
+  font-size: 0.72em;
+  line-height: 1;
+  user-select: none;
+}
+
+.voice-note-btn {
+  display: inline-flex;
+  padding: 1px;
+  border-radius: 3px;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.voice-note-btn svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.voice-note-btn:hover {
+  color: var(--text-accent);
+  background: var(--background-modifier-hover);
+}
+
+.voice-note.is-active .voice-note-play {
+  color: var(--text-accent);
+}
+
+.voice-note.is-missing .voice-note-btn {
+  color: var(--text-error);
+}
+
+/* Whole-block notes: a small pill at the block's top right. */
+.voice-note.is-block .voice-note-controls {
+  vertical-align: baseline;
+  margin: 0;
+  padding: 2px 4px;
+  font-size: 0.8em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-primary);
+}
+
+.voice-note.is-block.is-active .voice-note-controls {
+  border-color: var(--color-accent);
+  background: linear-gradient(to right, var(--voice-fill) var(--voice-progress), var(--background-primary) var(--voice-progress));
+}
+
+/* Reading view: the block is the positioning box. Themes pad blockquotes and
+   callouts with more specific selectors, hence !important. */
+.voice-note-host {
+  position: relative;
+  padding-right: 4em !important;
+}
+
+.voice-note-host .voice-note.is-block {
+  position: absolute;
+  top: 0.15em;
+  right: 0;
+}
+
+.callout.voice-note-host .voice-note.is-block,
+blockquote.voice-note-host .voice-note.is-block {
+  top: 0.4em;
+  right: 0.5em;
+}
+
+/* Live Preview: pinned to the top right of the block's first line, which
+   keeps room for it even when the line wraps. */
+.cm-line:has(.voice-note.is-block) {
+  position: relative;
+  padding-right: 4em !important;
+}
+
+.cm-line .voice-note.is-block {
+  position: absolute;
+  top: 0.1em;
+  right: 0;
+}
+
+/* Recording bar */
+.voice-note-recorder {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  z-index: var(--layer-notice);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-l);
+  font-size: var(--font-ui-small);
+}
+
+.voice-note-rec-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-red);
+  animation: voice-note-pulse 1.2s ease-in-out infinite;
+}
+
+.voice-note-rec-label {
+  max-width: 16em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+.voice-note-rec-time {
+  min-width: 2.6em;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-note-rec-level {
+  flex: none;
+  width: 56px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--background-modifier-border);
+}
+
+.voice-note-rec-level > div {
+  width: 0;
+  height: 100%;
+  background: var(--color-red);
+  transition: width 80ms linear;
+}
+
+.voice-note-recorder button {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+@keyframes voice-note-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

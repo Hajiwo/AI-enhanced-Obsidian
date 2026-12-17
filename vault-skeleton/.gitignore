@@ -1,0 +1,42 @@
+# OS & Obsidian transient state
+.DS_Store
+.trash/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Plugin runtime state, caches & secrets (never commit API keys!)
+.obsidian/plugins/*/data.json
+.obsidian/plugins/*/conversations.json
+.obsidian/plugins/*/cache/
+.obsidian/plugins/*/manim-cache/
+.obsidian/plugins/*/__pycache__/
+
+# Heavy attachments & build artifacts
+**/source/
+**/node_modules/
+**/dist/
+**/__pycache__/
+
+# Large media & binary documents
+*.mp4
+*.mp3
+*.mov
+*.wav
+*.m4a
+*.mkv
+*.avi
+*.pdf
+*.pptx
+*.ppt
+*.docx
+*.xlsx
+*.zip
+*.tar.gz
+*.dmg
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.heic

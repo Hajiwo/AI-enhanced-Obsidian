@@ -1,0 +1,9 @@
+{
+  "id": "block-link",
+  "name": "引用段落",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "⌘⇧G：搜索其他笔记里的段落或列表项，在光标处插入指向它的链接（自动加块 ID）；⌘Enter 插入嵌入，⌥Enter 插入原文加链接。不调用 AI。",
+  "author": "dong",
+  "isDesktopOnly": false
+}

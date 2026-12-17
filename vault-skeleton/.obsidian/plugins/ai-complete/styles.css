@@ -1,0 +1,11 @@
+/* Ghost text: the suggestion after the cursor. */
+.aic-ghost {
+  color: var(--text-faint);
+  opacity: 0.85;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+
+.aic-status.is-off { color: var(--text-faint); }
+.aic-status.is-busy { color: var(--text-accent); }
+.aic-status.is-error { color: var(--text-error); }

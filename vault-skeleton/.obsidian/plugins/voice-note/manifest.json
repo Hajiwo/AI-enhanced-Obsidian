@@ -1,0 +1,9 @@
+{
+  "id": "voice-note",
+  "name": "语音批注",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "选中文字后录一段语音，文字右上角出现播放和重新录制按钮。",
+  "author": "dong",
+  "isDesktopOnly": false
+}

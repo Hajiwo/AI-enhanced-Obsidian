@@ -1,0 +1,153 @@
+/* Eye-care palette. Dark mode is the main target; light mode gets a softer paper tone.
+   Principles (Material Design dark-theme guidance, WCAG contrast, legibility research):
+   - no pure black or pure white: dark grey surfaces and off-white text avoid halation (glow around
+     bright letters on black), which is worse for people with astigmatism;
+   - body text contrast about 11:1, secondary text about 7:1 (WCAG AAA is 7:1), not the 21:1 of white on black;
+   - accents are lighter and less saturated on dark: saturated red on dark vibrates and is hard to focus;
+   - depth is shown with slightly lighter surfaces instead of shadows;
+   - a slightly warm tint, and images / PDF pages dimmed a little so they don't flash in a dark page.
+   Turn off in Settings → Appearance → CSS snippets → eye-care. */
+
+body.theme-dark {
+  --color-base-00: #1d1e20;
+  --color-base-05: #202124;
+  --color-base-10: #232428;
+  --color-base-20: #26272b;
+  --color-base-25: #2b2c31;
+  --color-base-30: #35363b;
+  --color-base-35: #3e4045;
+  --color-base-40: #53555b;
+  --color-base-50: #7d7b75;
+  --color-base-60: #94928c;
+  --color-base-70: #aaa8a1;
+  --color-base-100: #d9d6cf;
+
+  --background-primary: var(--color-base-00);
+  --background-primary-alt: var(--color-base-10);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-05);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-border-hover: var(--color-base-35);
+  --background-modifier-border-focus: var(--color-base-40);
+  --background-modifier-hover: rgba(255, 245, 230, 0.06);
+  --background-modifier-active-hover: rgba(255, 245, 230, 0.1);
+  --background-modifier-form-field: var(--color-base-25);
+  --titlebar-background: var(--color-base-20);
+  --titlebar-background-focused: var(--color-base-10);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --text-faint: var(--color-base-50);
+  --code-background: var(--color-base-10);
+  --code-normal: #cfccc4;
+
+  /* accent: soft coral instead of saturated red */
+  --accent-h: 6 !important;
+  --accent-s: 58% !important;
+  --accent-l: 62% !important;
+  --interactive-accent: hsl(6, 58%, 62%);
+  --interactive-accent-hover: hsl(6, 62%, 67%);
+  --text-on-accent: #1d1e20;
+  --text-accent: hsl(6, 64%, 71%);
+  --text-accent-hover: hsl(6, 72%, 77%);
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--text-accent);
+  --link-external-color-hover: var(--text-accent-hover);
+  --text-selection: hsla(6, 58%, 62%, 0.28);
+  --text-highlight-bg: rgba(214, 170, 84, 0.3);
+  --text-highlight-bg-active: rgba(214, 170, 84, 0.5);
+
+  /* semantic colours, a step less saturated */
+  --color-red-rgb: 224, 122, 116;      --color-red: #e07a74;
+  --color-orange-rgb: 222, 156, 98;    --color-orange: #de9c62;
+  --color-yellow-rgb: 214, 186, 104;   --color-yellow: #d6ba68;
+  --color-green-rgb: 124, 190, 140;    --color-green: #7cbe8c;
+  --color-cyan-rgb: 110, 190, 196;     --color-cyan: #6ebec4;
+  --color-blue-rgb: 118, 166, 224;     --color-blue: #76a6e0;
+  --color-purple-rgb: 168, 144, 220;   --color-purple: #a890dc;
+  --color-pink-rgb: 218, 138, 178;     --color-pink: #da8ab2;
+  --text-error: var(--color-red);
+  --text-success: var(--color-green);
+  --text-warning: var(--color-orange);
+
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-l: 0 8px 28px rgba(0, 0, 0, 0.4);
+  /* light text on dark looks heavier: a touch of spacing keeps letters apart */
+  --bold-weight: 600;
+}
+.theme-dark .markdown-rendered, .theme-dark .cm-s-obsidian .cm-content { letter-spacing: 0.012em; }
+/* Bold text is red (user's request 2026-12-12); softer in dark mode for the eyes. */
+body { --bold-color: #c2402f; }
+.theme-dark { --bold-color: #e88a7c; }
+.markdown-rendered strong, .cm-s-obsidian .cm-strong { color: var(--bold-color); }
+
+/* headings: off-white for the big ones, soft coral only where the theme uses the accent */
+.theme-dark { --h1-color: #e6e3dc; --h2-color: var(--text-accent); --h3-color: #e0ddd6; --h4-color: var(--text-muted); --inline-title-color: #e6e3dc; }
+
+/* bright rectangles inside a dark page: dim a little, restore on hover */
+.theme-dark .markdown-rendered img:not(.emoji),
+.theme-dark .cm-s-obsidian img:not(.emoji),
+.theme-dark .image-embed img { filter: brightness(0.86) contrast(1.02); transition: filter 0.2s; }
+.theme-dark .markdown-rendered img:not(.emoji):hover,
+.theme-dark .cm-s-obsidian img:not(.emoji):hover { filter: none; }
+.theme-dark .pdfViewer .page { filter: brightness(0.84); }
+.theme-dark .pdf-container, .theme-dark .pdf-viewer-container { background: var(--color-base-05); }
+
+/* scrollbars and focus rings stay quiet */
+.theme-dark ::-webkit-scrollbar-thumb { background: rgba(255, 245, 230, 0.14); }
+.theme-dark ::-webkit-scrollbar-thumb:hover { background: rgba(255, 245, 230, 0.24); }
+
+/* ---- Light mode: warm paper instead of pure white, dark grey instead of black ---- */
+body.theme-light {
+  --color-base-00: #fbf9f4;
+  --color-base-05: #f7f4ed;
+  --color-base-10: #f3f0e8;
+  --color-base-20: #efebe2;
+  --color-base-25: #e7e3d9;
+  --color-base-30: #ddd9ce;
+  --color-base-35: #cfcabd;
+  --color-base-40: #b9b4a6;
+  --color-base-50: #979287;
+  --color-base-60: #747067;
+  --color-base-70: #595650;
+  --color-base-100: #2a2926;
+  --background-primary: var(--color-base-00);
+  --background-primary-alt: var(--color-base-10);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-05);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-form-field: #fffdf9;
+  --titlebar-background: var(--color-base-20);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --text-faint: var(--color-base-50);
+  --code-background: var(--color-base-10);
+}
+.theme-light { --h1-color: #1f1e1c; --inline-title-color: #1f1e1c; }
+
+/* The Swiss theme hard-codes a bright red accent in dark mode: replace it everywhere it is used. */
+body.theme-dark {
+  --color-accent: hsl(6, 58%, 62%);
+  --color-accent-hsl: 6, 58%, 62%;
+  --color-accent-1: hsl(6, 62%, 67%);
+  --color-accent-2: hsl(6, 66%, 72%);
+  --tag-color: var(--text-accent);
+  --tag-color-hover: var(--text-accent-hover);
+  --tag-background: hsla(6, 58%, 62%, 0.12);
+  --tag-background-hover: hsla(6, 58%, 62%, 0.2);
+  --pill-color: var(--text-accent);
+  --pill-color-hover: var(--text-accent-hover);
+  --pill-color-remove: var(--text-faint);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-marker-color: #1d1e20;
+  --nav-item-color-active: var(--text-normal);
+  --icon-color-active: var(--text-accent);
+  --caret-color: var(--text-accent);
+}
+
+/* Depth by lighter surfaces: cards and panels sit one step above the page. */
+.theme-dark .idx-card, .theme-dark .ai-hub-section, .theme-dark .idx-recent { background: var(--color-base-10); border-color: var(--color-base-25); }
+.theme-dark .idx-card:hover { background: var(--color-base-20); }
+.theme-dark .idx-hero { background: linear-gradient(135deg, hsla(6, 58%, 62%, 0.14), var(--color-base-10)); }
+.theme-dark .modal, .theme-dark .prompt, .theme-dark .menu, .theme-dark .popover { background-color: var(--color-base-20); border-color: var(--color-base-35); }

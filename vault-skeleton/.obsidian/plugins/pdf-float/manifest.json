@@ -1,0 +1,9 @@
+{
+  "id": "pdf-float",
+  "name": "浮动 PDF（上半屏）",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "⌘⇧P 把当前笔记关联的 PDF（或最近看的 PDF）显示在窗口上半部分，笔记在下半部分；再按一次收起，页码会记住。",
+  "author": "dong",
+  "isDesktopOnly": true
+}

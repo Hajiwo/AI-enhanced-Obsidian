@@ -1,0 +1,348 @@
+/* =========================================================
+   Swiss — 一个简洁、易读的 Obsidian 主题
+   配色和层级参照 dsd 的简历：白底黑字、红色大写节标题、
+   细黑分隔线、灰色次要信息、不用圆角也不用阴影。
+   ========================================================= */
+
+/* ---------- 1. 设计变量 · Tokens ---------- */
+body {
+  /* 字体：英文 Inter（屏幕阅读最友好的无衬线体之一），系统字体兜底；
+     中文优先思源黑体 / Noto Sans SC（装了就用），否则用 macOS 自带苹方 */
+  --swiss-sans: "Inter", "SF Pro Text", -apple-system, "Helvetica Neue",
+                "Source Han Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --swiss-head: "Inter Display", "Inter", "SF Pro Display", -apple-system, "Helvetica Neue",
+                "Source Han Sans SC", "Noto Sans SC", "PingFang SC", sans-serif;
+  --swiss-mono: "JetBrains Mono", "SF Mono", "Source Code Pro", Menlo, monospace;
+
+  --font-text-theme: var(--swiss-sans);
+  --font-interface-theme: var(--swiss-sans);
+  --font-monospace-theme: var(--swiss-mono);
+  /* 盖过"外观"设置里的自定义正文字体 */
+  --font-text-override: var(--swiss-sans) !important;
+
+  /* 几何：不用圆角 */
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --callout-radius: 0px;
+  --checkbox-radius: 0px;
+
+  /* 版心与行距 */
+  --file-line-width: 46rem;
+  --line-height-normal: 1.75;
+  --p-spacing: 1rem;
+  --list-indent: 1.6em;
+  --list-spacing: 0.15em;
+
+  /* 标题层级（对应简历：姓名 / 红色节标题 / 黑色条目 / 小号大写标签） */
+  --inline-title-size: 2.3em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.15;
+  --h1-size: 2em;     --h1-weight: 700; --h1-line-height: 1.2;
+  --h2-size: 1.25em;  --h2-weight: 700; --h2-line-height: 1.3;
+  --h3-size: 1.15em;  --h3-weight: 700; --h3-line-height: 1.35;
+  --h4-size: 0.85em;  --h4-weight: 700; --h4-line-height: 1.4;
+  --h5-size: 0.85em;  --h5-weight: 700;
+  --h6-size: 0.85em;  --h6-weight: 400;
+  --heading-spacing: 2.2em;
+
+  --bold-weight: 700;
+}
+
+/* 浅色 · Light */
+.theme-light {
+  --swiss-red: #c81518;
+  --swiss-ink: #111111;
+  --swiss-grey: #555555;
+  --swiss-faint: #8a8a8a;
+  --swiss-rule: #111111;
+  --swiss-hair: #d9d9d9;
+  --swiss-paper: #ffffff;
+  --swiss-panel: #f7f7f7;
+  --swiss-hover: #f0f0f0;
+}
+
+/* 深色 · Dark：保留同样的结构，红色提亮 */
+.theme-dark {
+  --swiss-red: #ff4a4d;
+  --swiss-ink: #ececec;
+  --swiss-grey: #a6a6a6;
+  --swiss-faint: #707070;
+  --swiss-rule: #ececec;
+  --swiss-hair: #333333;
+  --swiss-paper: #141414;
+  --swiss-panel: #1b1b1b;
+  --swiss-hover: #242424;
+}
+
+.theme-light, .theme-dark {
+  --background-primary: var(--swiss-paper);
+  --background-primary-alt: var(--swiss-panel);
+  --background-secondary: var(--swiss-panel);
+  --background-secondary-alt: var(--swiss-paper);
+  --background-modifier-border: var(--swiss-hair);
+  --background-modifier-border-hover: var(--swiss-faint);
+  --background-modifier-border-focus: var(--swiss-ink);
+  --background-modifier-hover: var(--swiss-hover);
+  --background-modifier-active-hover: var(--swiss-hover);
+  --divider-color: var(--swiss-hair);
+
+  --text-normal: var(--swiss-ink);
+  --text-muted: var(--swiss-grey);
+  --text-faint: var(--swiss-faint);
+  --text-accent: var(--swiss-red);
+  --text-accent-hover: var(--swiss-red);
+  --text-on-accent: #ffffff;
+  --text-selection: color-mix(in srgb, var(--swiss-red) 18%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--swiss-red) 15%, transparent);
+
+  --interactive-accent: var(--swiss-red);
+  --interactive-accent-hover: var(--swiss-red);
+  --color-accent: var(--swiss-red);
+  --color-accent-1: var(--swiss-red);
+  --color-accent-2: var(--swiss-red);
+
+  --link-color: var(--swiss-red);
+  --link-color-hover: var(--swiss-red);
+  --link-external-color: var(--swiss-red);
+  --link-unresolved-color: var(--swiss-faint);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+
+  --h1-color: var(--swiss-ink);
+  --h2-color: var(--swiss-red);
+  --h3-color: var(--swiss-ink);
+  --h4-color: var(--swiss-ink);
+  --h5-color: var(--swiss-grey);
+  --h6-color: var(--swiss-grey);
+  --inline-title-color: var(--swiss-ink);
+
+  --hr-color: var(--swiss-rule);
+  --hr-thickness: 1px;
+  --blockquote-border-color: var(--swiss-red);
+  --blockquote-border-thickness: 2px;
+  --blockquote-color: var(--swiss-grey);
+  --blockquote-background-color: transparent;
+
+  --code-background: var(--swiss-panel);
+  --code-normal: var(--swiss-ink);
+
+  --table-border-color: var(--swiss-hair);
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-row-alt-background: transparent;
+  --table-row-background-hover: var(--swiss-hover);
+
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0px;
+  --tag-color: var(--swiss-red);
+  --tag-color-hover: var(--swiss-red);
+  --tag-padding-x: 0;
+  --tag-radius: 0;
+
+  --checkbox-color: var(--swiss-red);
+  --checkbox-color-hover: var(--swiss-red);
+  --checkbox-border-color: var(--swiss-grey);
+  --checklist-done-color: var(--swiss-faint);
+
+  --list-marker-color: var(--swiss-ink);
+  --list-marker-color-collapsed: var(--swiss-red);
+  --bold-color: var(--swiss-ink);
+  --italic-color: var(--swiss-ink);
+
+  --nav-item-color: var(--swiss-ink);
+  --nav-item-color-active: var(--swiss-red);
+  --nav-item-background-active: transparent;
+  --nav-item-color-selected: var(--swiss-red);
+  --nav-item-background-selected: var(--swiss-hover);
+
+  --titlebar-background: var(--swiss-paper);
+  --titlebar-background-focused: var(--swiss-paper);
+  --tab-container-background: var(--swiss-panel);
+  --ribbon-background: var(--swiss-panel);
+  --shadow-s: none;
+  --shadow-l: none;
+}
+
+/* 关掉半透明，保持纸面感 */
+.is-translucent:not(.is-fullscreen) .workspace { background: var(--swiss-paper) !important; }
+
+/* ---------- 2. 标题 · Headings ---------- */
+
+/* 笔记大标题：像简历顶部的姓名 + 粗黑线 */
+.inline-title {
+  letter-spacing: -0.02em;
+  padding-bottom: 0.45em;
+  margin-bottom: 1.2em;
+  border-bottom: 2px solid var(--swiss-rule);
+}
+
+/* H1：粗黑 + 2px 黑线 */
+.markdown-rendered h1,
+.HyperMD-header-1, .HyperMD-header-1 .cm-header {
+  letter-spacing: -0.015em;
+}
+.markdown-rendered h1 {
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--swiss-rule);
+}
+
+/* H2：红色大写节标题 + 1px 黑线（对应 EDUCATION EXPERIENCE） */
+.markdown-rendered h2,
+.HyperMD-header-2 .cm-header {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.markdown-rendered h2 {
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--swiss-rule);
+  margin-bottom: 0.9em;
+}
+
+/* H3：黑色粗体条目（对应 University of Stuttgart） */
+.markdown-rendered h3 { margin-top: 1.6em; margin-bottom: 0.4em; }
+
+/* H4：小号大写标签（对应 PROGRAMMING） */
+.markdown-rendered h4,
+.HyperMD-header-4 .cm-header {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.markdown-rendered h4 { margin-bottom: 0.3em; }
+
+/* H5/H6：灰色小标签 */
+.markdown-rendered h5, .HyperMD-header-5 .cm-header,
+.markdown-rendered h6, .HyperMD-header-6 .cm-header {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* 标题前面的折叠箭头弱化 */
+.markdown-rendered .heading-collapse-indicator { opacity: 0.35; }
+
+/* ---------- 3. 正文元素 · Body ---------- */
+.markdown-rendered, .markdown-source-view.mod-cm6 .cm-scroller {
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+/* 标题用 Display 字形，紧一点 */
+.inline-title, .markdown-rendered h1, .markdown-rendered h2, .markdown-rendered h3,
+.HyperMD-header .cm-header { font-family: var(--swiss-head); }
+/* 中英混排：中文段落略加字距，避免挤 */
+.markdown-rendered p:lang(zh), .markdown-rendered :lang(zh) { letter-spacing: 0.02em; }
+
+/* 列表圆点：小实心黑点 */
+.markdown-rendered ul > li::marker { color: var(--swiss-ink); }
+.markdown-rendered li { padding-top: 0.12em; padding-bottom: 0.12em; }
+
+/* 链接：红色、无下划线，悬停才下划线 */
+.markdown-rendered a, .cm-hmd-internal-link, .cm-link { text-underline-offset: 3px; }
+
+/* 分隔线 */
+/* H2 已有黑线，--- 只做浅灰细线，避免双线 */
+.markdown-rendered hr { border-top: 1px solid var(--swiss-hair); margin: 2.4em 0; }
+
+/* 引用：无底色，红色细竖线，灰字 */
+.markdown-rendered blockquote {
+  padding: 0.1em 0 0.1em 1.1em;
+  font-style: normal;
+}
+
+/* 行内代码与代码块：浅灰方块 */
+.markdown-rendered code { padding: 0.1em 0.35em; font-size: 0.88em; }
+.markdown-rendered pre { border: 1px solid var(--swiss-hair); padding: 1em 1.2em; }
+
+/* 高亮 ==text== */
+.markdown-rendered mark, .cm-highlight { color: var(--swiss-ink); padding: 0 0.15em; }
+
+/* 公式：和正文同色 */
+.math { color: var(--swiss-ink); }
+.math-block { margin: 1.2em 0; }
+
+/* ---------- 4. 表格 · Tables（像简历的分栏，只用横线） ---------- */
+.markdown-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.94em;
+}
+.markdown-rendered th,
+.markdown-rendered td {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none;
+  border-bottom: 1px solid var(--swiss-hair);
+  padding: 0.55em 0.9em 0.55em 0;
+  vertical-align: top;
+}
+.markdown-rendered thead th {
+  text-transform: uppercase;
+  font-size: 0.82em;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--swiss-ink);
+  border-bottom: 1px solid var(--swiss-rule);
+  border-top: none;
+  text-align: left;
+}
+.markdown-rendered td:first-child { font-weight: 600; }
+
+/* ---------- 5. Callout：去掉彩色底，只留一条色线 ---------- */
+.callout {
+  background: transparent !important;
+  border: none;
+  border-left: 2px solid rgb(var(--callout-color));
+  padding: 0.4em 0 0.4em 1.1em;
+}
+.callout-title { text-transform: uppercase; font-size: 0.82em; letter-spacing: 0.05em; }
+
+/* ---------- 6. Properties / Frontmatter：灰色小字 ---------- */
+.metadata-container {
+  border-bottom: 1px solid var(--swiss-hair);
+  padding-bottom: 0.8em;
+  margin-bottom: 1.6em;
+  font-size: 0.88em;
+}
+.metadata-property-key { color: var(--swiss-grey); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85em; }
+
+/* 标签：红色纯文字，不用胶囊 */
+a.tag, .cm-hashtag { font-weight: 600; }
+
+/* ---------- 7. 界面 · Interface ---------- */
+/* 文件树：文件夹名小号大写，当前文件红字 + 左侧红条 */
+.nav-folder-title-content {
+  text-transform: uppercase;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.nav-file-title.is-active, .tree-item-self.is-active {
+  color: var(--swiss-red) !important;
+  background: transparent !important;
+  box-shadow: inset 2px 0 0 var(--swiss-red);
+  font-weight: 600;
+}
+
+/* 标签页：当前页顶部 2px 黑线 */
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 var(--swiss-rule) !important;
+  background: var(--swiss-paper) !important;
+}
+.workspace-tab-header-inner::after { display: none; }
+
+/* 去掉阴影 */
+.modal, .menu, .suggestion-container, .popover, .prompt { box-shadow: none !important; border: 1px solid var(--swiss-rule); }
+
+/* 状态栏 */
+.status-bar { background: var(--swiss-paper); border-top: 1px solid var(--swiss-hair); color: var(--swiss-grey); }
+
+/* ---------- 8. 图片 · Images：课件截图加细边框 ---------- */
+.markdown-rendered img:not([width]), .markdown-source-view img:not([width]) {
+  border: 1px solid var(--swiss-hair);
+  display: block;
+  max-width: 100%;
+  margin: 0.8em 0 0.3em;
+}
+.markdown-rendered img + em, .markdown-rendered p > em:only-child { color: var(--swiss-faint); font-size: 0.82em; font-style: normal; }

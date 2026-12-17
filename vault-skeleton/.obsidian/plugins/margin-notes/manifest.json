@@ -1,0 +1,9 @@
+{
+  "id": "margin-notes",
+  "name": "侧栏批注",
+  "version": "0.7.0",
+  "minAppVersion": "1.5.0",
+  "description": "选中文字或在空行插入标记，问题和笔记写在右侧侧栏，存到旁边的批注笔记里，不打乱原文结构；桌面版可以让 Claude 回答侧栏问题，或右键「询问 Claude」把回答插在正文里；⌘⇧K 可以自己写指令（重新整理、总结等），结果插在选中段落下面。",
+  "author": "dong",
+  "isDesktopOnly": false
+}

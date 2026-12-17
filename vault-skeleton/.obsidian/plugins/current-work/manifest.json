@@ -1,0 +1,9 @@
+{
+  "id": "current-work",
+  "name": "Current work",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A ```current-work``` block (on Home) lists your tasks: each links to a note, has a workload, and shows a progress bar. Add, edit, delete, and step progress with − / +.",
+  "author": "dong",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,89 @@
+/* Concept Network: all classes are prefixed cn- and use Obsidian CSS variables. */
+
+.cn-panel { padding: 10px 12px 24px; font-size: var(--font-ui-small); line-height: 1.45; }
+.cn-panel .is-clickable { cursor: pointer; }
+.cn-title { display: block; font-size: var(--font-ui-large); font-weight: var(--font-semibold); color: var(--text-normal); text-decoration: none; line-height: 1.25; }
+a.cn-title:hover { color: var(--text-accent); }
+.cn-aliases { color: var(--text-muted); margin-top: 2px; }
+.cn-muted, .cn-empty { color: var(--text-faint); }
+.cn-empty { padding: 2px 0; }
+.cn-back { display: inline-flex; align-items: center; gap: 4px; }
+.cn-back, .cn-more { margin-bottom: 8px; color: var(--text-muted); cursor: pointer; text-decoration: none; }
+.cn-back:hover, .cn-more:hover { color: var(--text-accent); }
+.cn-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.cn-chip { padding: 1px 8px; border-radius: 999px; background: var(--background-modifier-hover); color: var(--text-normal); font-size: var(--font-ui-smaller); }
+.cn-chip.is-derived { background: none; border: 1px dashed var(--background-modifier-border-hover); color: var(--text-muted); }
+.cn-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.cn-button { display: inline-flex; align-items: center; gap: 5px; font-size: var(--font-ui-small); }
+.cn-button-icon { display: inline-flex; }
+.cn-button-icon svg { width: 14px; height: 14px; }
+.cn-section-head { display: flex; align-items: center; gap: 8px; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--background-modifier-border); font-size: var(--font-ui-smaller); font-weight: var(--font-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.cn-count { color: var(--text-faint); font-weight: var(--font-normal); font-size: var(--font-ui-smaller); }
+.cn-type { margin: 8px 0 2px; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.cn-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 6px; border-radius: var(--radius-s); }
+.cn-row:hover { background: var(--background-modifier-hover); }
+.cn-row-main { flex: 1; min-width: 0; }
+.cn-row-name { font-weight: var(--font-medium); color: var(--text-normal); }
+.cn-relation .cn-row-name:hover { color: var(--text-accent); }
+.cn-row-name.is-missing { color: var(--text-error); }
+.cn-row-desc { color: var(--text-muted); overflow-wrap: anywhere; }
+.cn-row-tools { display: flex; opacity: 0; }
+.cn-row:hover .cn-row-tools { opacity: 1; }
+.cn-row-tools .clickable-icon { padding: 2px; }
+.cn-row-tools svg { width: 14px; height: 14px; }
+.cn-tag { margin-left: auto; padding: 0 6px; border-radius: 999px; background: rgba(var(--color-orange-rgb), 0.15); color: var(--color-orange); font-size: var(--font-ui-smaller); }
+.cn-ref { padding: 5px 6px; border-radius: var(--radius-s); border-left: 2px solid var(--background-modifier-border); margin: 4px 0; }
+.cn-ref:hover { background: var(--background-modifier-hover); border-left-color: var(--interactive-accent); }
+.cn-ref-source { color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.cn-markdown > :first-child { margin-top: 0; }
+.cn-markdown > :last-child { margin-bottom: 0; }
+.cn-markdown p { margin: 2px 0; }
+
+.cn-relation-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; padding: 10px 12px; border-radius: var(--radius-m); background: var(--background-secondary); }
+.cn-relation-end { font-weight: var(--font-semibold); }
+.cn-relation-label { padding: 1px 8px; border-radius: 999px; background: var(--interactive-accent); color: var(--text-on-accent); font-size: var(--font-ui-small); }
+.cn-relation-description { width: 100%; min-width: 260px; }
+.cn-suggest-aliases { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+
+.cn-promote-selection { margin-bottom: 10px; padding: 8px 12px; border-radius: var(--radius-m); background: var(--background-secondary); font-weight: var(--font-semibold); }
+.cn-choices { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 12px; max-height: 50vh; overflow-y: auto; }
+.cn-choice { display: flex; align-items: flex-start; gap: 10px; padding: 6px 8px; border-radius: var(--radius-s); cursor: pointer; }
+.cn-choice:hover, .cn-choice.is-selected { background: var(--background-modifier-hover); }
+.cn-choice input { margin-top: 3px; flex: none; }
+.cn-choice-text { min-width: 0; }
+.cn-choice-title { font-weight: var(--font-medium); margin-right: 8px; }
+.cn-wide-input { width: 260px; }
+
+/* M4 transfer prompt, health view, dialogs */
+.cn-transfer { border: 1px solid var(--interactive-accent); border-radius: var(--radius-m); padding: 8px 10px; margin: 8px 0; background: var(--background-secondary); }
+.cn-transfer-title { font-weight: var(--font-semibold); color: var(--text-accent); }
+.cn-row-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.cn-small-button { font-size: var(--font-ui-smaller); padding: 2px 8px; height: auto; }
+.cn-health-section { margin: 4px 0; }
+.cn-health-section > summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; padding: 4px 0; }
+.cn-health-section .cn-section-body { padding-left: 12px; }
+.cn-health .cn-row { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.cn-insights { margin-top: 16px; border-top: 1px solid var(--background-modifier-border); padding-top: 8px; }
+.cn-textarea { width: 100%; min-height: 6em; font-family: inherit; }
+.cn-checklist .cn-markdown { margin-top: 4px; font-size: var(--font-ui-small); }
+.cn-ai-sends ul { margin: 4px 0 12px; padding-left: 18px; }
+
+/* M5 graph view */
+.cn-graph { display: flex; flex-direction: column; padding: 0 !important; }
+.cn-graph-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--background-modifier-border); font-size: var(--font-ui-smaller); }
+.cn-graph-types { display: flex; flex-wrap: wrap; gap: 8px; }
+.cn-graph-type { display: inline-flex; gap: 4px; align-items: center; }
+.cn-swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--cn-swatch, var(--text-muted)); }
+.cn-graph-canvas { flex: 1; min-height: 300px; position: relative; }
+.cn-graph-canvas > .cn-empty { padding: 20px; }
+.cn-graph-hint { position: absolute; top: 8px; left: 12px; right: 12px; z-index: 2; color: var(--text-muted); font-size: var(--font-ui-small); pointer-events: none; }
+
+/* Concept-map board (graph view): dotted paper, + handle for drag-to-link */
+.cn-board { background-color: var(--background-primary); background-image: radial-gradient(var(--background-modifier-border) 1px, transparent 1px); background-size: 22px 22px; }
+.cn-graph-tip { color: var(--text-faint); margin-left: auto; }
+.cn-link-handle { position: absolute; z-index: 3; left: var(--cn-hx, 0); top: var(--cn-hy, 0); transform: translate(-50%, -50%);
+	width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+	background: var(--interactive-accent); color: var(--text-on-accent); font-weight: 700; font-size: 15px; line-height: 1;
+	cursor: crosshair; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); user-select: none; }
+.cn-link-handle:hover, .cn-link-handle.is-active { transform: translate(-50%, -50%) scale(1.2); }
+.cn-link-handle.is-active { pointer-events: none; opacity: 0.85; }

@@ -1,0 +1,89 @@
+/* Auto-hide the main tab bar and the left ribbon.
+   Both slide in over the page when the mouse reaches the top or left edge
+   (an 8px strip on the left; 20px at the top, so you needn't touch the screen
+   edge, which opens the macOS menu bar in full screen), and slide away shortly
+   after it leaves. Change --autohide-tab-strip to make the top area taller.
+   Turn off in Settings → Appearance → CSS snippets → autohide-bars. */
+
+body:not(.is-mobile) {
+  --autohide-strip: 8px;
+  --autohide-delay: 0.35s;
+  --autohide-tab-strip: 20px;
+  /* Above the page header's buttons the top strip stays 8px, so they can be clicked. */
+  --autohide-buttons-left: min(80px, 45%);
+  --autohide-buttons-right: min(210px, 45%);
+  --autohide-tab-low: calc(100% - var(--autohide-tab-strip) + var(--autohide-strip));
+}
+
+body.is-hidden-frameless:not(.is-mobile):not(.is-fullscreen) {
+  --autohide-buttons-left: min(160px, 45%);
+}
+
+/* Left ribbon */
+body:not(.is-mobile) .workspace {
+  position: relative;
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  margin-top: 0;
+  box-sizing: border-box;
+  z-index: 30;
+  padding-top: var(--header-height, 40px);
+  background: var(--background-secondary);
+  border-right: 1px solid var(--background-modifier-border);
+  transform: translateX(calc(-100% + var(--autohide-strip)));
+  opacity: 0;
+  transition: transform 0.18s ease var(--autohide-delay), opacity 0.18s ease var(--autohide-delay);
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-left:hover,
+body:not(.is-mobile) .workspace-ribbon.mod-left:focus-within {
+  transform: none;
+  opacity: 1;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.08);
+  transition-delay: 0s;
+}
+
+/* Tab bar of the main panes (the side panels keep theirs) */
+body:not(.is-mobile) .mod-root .workspace-tabs .workspace-tab-header-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  background: var(--tab-container-background, var(--background-primary));
+  border-bottom: 1px solid var(--background-modifier-border);
+  transform: translateY(calc(-100% + var(--autohide-tab-strip)));
+  opacity: 0;
+  clip-path: polygon(
+    0% 0%, 100% 0%,
+    100% var(--autohide-tab-low), calc(100% - var(--autohide-buttons-right)) var(--autohide-tab-low),
+    calc(100% - var(--autohide-buttons-right)) 100%, var(--autohide-buttons-left) 100%,
+    var(--autohide-buttons-left) var(--autohide-tab-low), 0% var(--autohide-tab-low));
+  transition: transform 0.18s ease var(--autohide-delay), opacity 0.18s ease var(--autohide-delay),
+    clip-path 0s linear calc(var(--autohide-delay) + 0.18s);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs .workspace-tab-header-container:hover,
+body:not(.is-mobile) .mod-root .workspace-tabs .workspace-tab-header-container:focus-within {
+  transform: none;
+  opacity: 1;
+  /* The whole bar plus room for its shadow; 8 points, like the hidden shape, so the change can be delayed. */
+  clip-path: polygon(
+    0% 0%, 100% 0%,
+    100% calc(100% + 24px), 100% calc(100% + 24px),
+    100% calc(100% + 24px), 0% calc(100% + 24px),
+    0% calc(100% + 24px), 0% calc(100% + 24px));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition-delay: 0s;
+}
+
+/* Outside full screen the window buttons sit top-left; keep the page header clear of them. */
+body.is-hidden-frameless:not(.is-fullscreen) .mod-root .workspace-tabs.mod-top-left-space .view-header {
+  padding-left: 80px;
+}

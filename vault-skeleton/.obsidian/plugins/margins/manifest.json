@@ -1,0 +1,9 @@
+{
+  "id": "margins",
+  "name": "页边大纲与旁注",
+  "version": "0.3.0",
+  "minAppVersion": "1.5.0",
+  "description": "宽屏时用正文两侧的空白：左边是跟随滚动的大纲，点击跳转；右边是旁注，脚注显示在对应句子旁边；「AI互动」让 Claude 读笔记并在页边提出纠错、新视角、反对和追问。",
+  "author": "dong",
+  "isDesktopOnly": false
+}

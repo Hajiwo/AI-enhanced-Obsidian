@@ -1,0 +1,122 @@
+/* A card floating over the workspace; the note underneath is not resized. */
+.pdf-float {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  z-index: var(--layer-popover);
+  display: flex;
+  flex-direction: column;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.pdf-float[hidden] {
+  display: none;
+}
+
+.pdf-float-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 6px 0 12px;
+  flex: none;
+  cursor: grab;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pdf-float-bar.is-mac {
+  padding-left: 76px;
+}
+
+.pdf-float-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.pdf-float-btn {
+  cursor: pointer;
+}
+
+.pdf-float-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The embed fills the card: its toolbar on top, the pages scroll below. */
+.pdf-float-view > p {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.pdf-float-body .internal-embed.pdf-embed {
+  position: absolute !important;
+  inset: 0;
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.pdf-float-body .pdf-embed > .pdf-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+}
+
+.pdf-float-body .pdf-embed > .pdf-container {
+  position: absolute !important;
+  top: 40px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: auto !important;
+}
+
+.pdf-float-grip {
+  height: 7px;
+  flex: none;
+  cursor: row-resize;
+  background: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.pdf-float-grip:hover,
+body.pdf-float-dragging .pdf-float-grip {
+  background: var(--interactive-accent);
+}
+
+body.pdf-float-dragging {
+  user-select: none;
+}
+
+body.pdf-float-dragging .pdf-float-body {
+  pointer-events: none;
+}
+
+.pdf-float-view {
+  position: absolute;
+  inset: 0;
+}
+
+.pdf-float-view[hidden] {
+  display: none;
+}

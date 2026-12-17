@@ -1,0 +1,9 @@
+{
+	"id": "concept-network",
+	"name": "Concept Network",
+	"version": "0.1.0",
+	"minAppVersion": "1.8.0",
+	"description": "Write each concept once, reference it from every course, and describe how concepts relate.",
+	"author": "dong",
+	"isDesktopOnly": false
+}

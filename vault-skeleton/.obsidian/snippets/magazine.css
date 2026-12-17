@@ -1,0 +1,177 @@
+/* Magazine look for notes with `cssclasses: [magazine]` (an article) or
+   `cssclasses: [magazine, magazine-issue]` (a daily journal: its # heading is the cover line).
+   Guide: 5 系统/使用说明与示例/杂志排版/杂志排版 使用说明.md
+   Turn off in Settings → Appearance → CSS snippets → magazine. */
+
+.magazine {
+  --mz-serif: "Iowan Old Style", Charter, "Songti SC", "Noto Serif SC", Georgia, serif;
+  --mz-sans: Inter, "Helvetica Neue", "PingFang SC", sans-serif;
+  --mz-ink: var(--h1-color, var(--text-normal));
+  --mz-accent: var(--text-accent);
+  --mz-rule: var(--background-modifier-border-hover);
+  --font-text: var(--mz-serif);
+  --swiss-head: var(--mz-serif); /* the Swiss theme's heading font */
+  --line-height-normal: 1.8;
+  --h1-font: var(--mz-serif); --h2-font: var(--mz-serif); --h3-font: var(--mz-serif); --h4-font: var(--mz-sans);
+  --inline-title-font: var(--mz-serif);
+  --h1-size: 2.15em; --h1-weight: 900; --h1-line-height: 1.28;
+  --h2-size: 1.6em;  --h2-weight: 900; --h2-line-height: 1.35; --h2-color: var(--mz-ink);
+  --h3-size: 1.25em; --h3-weight: 900; --h3-line-height: 1.4;
+  --inline-title-size: 2.3em; --inline-title-weight: 900; --inline-title-line-height: 1.2;
+}
+
+/* ---- Masthead ---- */
+.magazine.markdown-preview-view .mod-header::before,
+.magazine.markdown-source-view .cm-sizer::before {
+  content: "Information Hub";
+  display: block;
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 0 0.6rem;
+  border-top: 5px solid var(--mz-ink);
+  border-bottom: 1px solid var(--mz-ink);
+  color: var(--mz-ink);
+  font: 900 1.25rem/1.2 var(--mz-serif);
+  letter-spacing: 0.01em;
+}
+.magazine .inline-title { margin-bottom: 0.45em; padding-bottom: 0; border-bottom: none; text-wrap: balance; letter-spacing: -0.012em; }
+.magazine-issue .inline-title { display: none; }
+.magazine.markdown-rendered h1 { margin: 0.4em 0 0.6em; padding-bottom: 0; border-bottom: none; text-wrap: balance; letter-spacing: -0.01em; }
+.magazine :is(h2, .HyperMD-header-2 .cm-header, .callout-title) { text-transform: none; letter-spacing: 0; }
+
+/* ---- Properties become the issue line; edit them in source mode or the Properties side panel ---- */
+.magazine .metadata-container { margin: 0 0 1.4rem; padding: 0; border: none; }
+.magazine .metadata-container .metadata-content { display: block; }
+.magazine .metadata-container .metadata-add-button,
+.magazine .metadata-container .metadata-property-key,
+.magazine .metadata-container .metadata-property { display: none; }
+.magazine .metadata-container .metadata-properties { display: flex; flex-flow: row wrap; justify-content: flex-start; gap: 0.2rem 1.4rem; align-items: center; }
+.magazine .metadata-container .metadata-property:is(
+  [data-property-key="date"], [data-property-key="reading_time_min"], [data-property-key="sources_count"],
+  [data-property-key="channel"], [data-property-key="author"], [data-property-key="speakers"], [data-property-key="source"]) {
+  display: flex; align-items: center; width: auto; max-width: 100%; border: none; background: none; box-shadow: none;
+}
+.magazine .metadata-container .metadata-property-value {
+  width: auto; flex: 0 1 auto; padding: 0; background: none;
+  font-family: var(--mz-sans); color: var(--text-muted);
+}
+.magazine .metadata-container .metadata-property-value :is(input, .metadata-input-longtext, .metadata-link, .multi-select-container) {
+  width: auto; min-width: 0; padding: 0; field-sizing: content; font-family: var(--mz-sans);
+}
+.magazine .metadata-container .metadata-property-value, .magazine .metadata-container .metadata-property-value * { letter-spacing: 0; }
+.magazine .metadata-container .metadata-property-value input { padding: 0 !important; }
+.magazine .metadata-container input.mod-date { min-width: 7em !important; }
+.magazine .metadata-container ::-webkit-datetime-edit { padding: 0; margin: 0; }
+.magazine .metadata-container .metadata-property-value input::before,
+.magazine .metadata-container .metadata-property-value .clickable-icon { display: none; }
+.magazine .metadata-container .metadata-property-value > * { margin: 0; justify-content: flex-start; text-indent: 0; }
+.magazine .metadata-container .multi-select-pill-content { max-width: none; overflow: visible; padding: 0; }
+.magazine .metadata-container .metadata-property[data-property-key="source"] { order: 9; }
+.magazine .metadata-container .multi-select-pill { background: none; border: none; padding: 0; color: inherit; white-space: nowrap; max-width: none; flex: none; }
+.magazine .metadata-container .multi-select-pill-remove-button,
+.magazine .metadata-container .multi-select-input { display: none; }
+.magazine .metadata-container ::-webkit-calendar-picker-indicator, .magazine .metadata-container ::-webkit-inner-spin-button { display: none; }
+.magazine .metadata-property[data-property-key="reading_time_min"]::after { content: "min read"; }
+.magazine .metadata-property[data-property-key="sources_count"]::after { content: "sources"; }
+.magazine .metadata-property:is([data-property-key="reading_time_min"], [data-property-key="sources_count"])::after {
+  margin-left: 0.35em; font: var(--font-ui-small) var(--mz-sans); color: var(--text-muted);
+}
+.magazine .metadata-property[data-property-key="source"] .metadata-property-value { max-width: 20rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---- Sections: a strong rule above each story ---- */
+/* One left edge: the heading-level-indent plugin sets padding on every block. */
+.magazine.markdown-preview-view .markdown-preview-sizer > div { padding-left: 0 !important; }
+.magazine.markdown-rendered h2 {
+  margin: 3.2rem 0 1.1rem; padding: 0.85rem 0 0;
+  border-top: 3px solid var(--mz-ink); border-bottom: none;
+  text-wrap: balance;
+}
+.magazine.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 { border-top: 3px solid var(--mz-ink); border-bottom: none; padding-top: 0.7rem; margin-top: 0; }
+.magazine.markdown-rendered h3 { margin: 2.2rem 0 0.8rem; text-wrap: balance; }
+.magazine.markdown-rendered .callout :is(h2, h3) { border: none; margin-top: 0.6em; padding: 0; }
+/* The journals put --- before every section; the section rule replaces it. */
+/* Kept in the layout at zero height: with display: none Obsidian measures its position as 0,
+   and scrolling a long issue jumps back or shows blank screens. */
+.magazine-issue.markdown-rendered .el-hr { height: 0; overflow: hidden; visibility: hidden; }
+.magazine-issue.markdown-rendered .el-hr > hr { margin: 0; border: none; }
+
+/* ---- Opening: navigation, standfirst, drop cap ---- */
+.magazine .el-p:has(> p > a.internal-link[data-href="Home"]:first-child) > p { font: var(--font-ui-small) var(--mz-sans); color: var(--text-faint); }
+.magazine:not(.magazine-issue) .el-p:has(> p > a.internal-link[data-href="Home"]:first-child) + .el-p > p,
+.magazine-issue .el-h2:has(> h2[data-heading^="0."]) + .el-p > p {
+  margin-bottom: 1.6rem;
+  font-size: 1.16em; line-height: 1.7; color: var(--text-muted);
+}
+.magazine-issue .el-h2:has(> h2[data-heading^="0."]) + .el-p > p strong { font-weight: inherit; color: inherit; }
+.magazine:not(.magazine-issue) .el-h2:has(> h2:is([data-heading="Summary"], [data-heading="摘要"])) + .el-p > p::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-size: 3.5em; line-height: 0.82; font-weight: 900;
+  color: var(--mz-accent);
+}
+
+/* ---- Contents table of a journal (the table under "0. …") ---- */
+.magazine-issue .el-h2:has(> h2[data-heading^="0."]) + .el-p + .el-table :is(thead, td:nth-child(3)) { display: none; }
+.magazine-issue .el-h2:has(> h2[data-heading^="0."]) + .el-p + .el-table td { padding: 1rem 1rem 1rem 0; font-size: 1.05em; }
+.magazine-issue .el-h2:has(> h2[data-heading^="0."]) + .el-p + .el-table td:first-child {
+  width: 3.2rem; min-width: 0; font: 900 2em/1 var(--mz-serif); color: var(--mz-accent);
+}
+.magazine-issue .el-h2:has(> h2[data-heading^="0."]) + .el-p + .el-table td:nth-child(2) { width: 34%; }
+
+/* ---- Tables: rules, no frame ---- */
+.magazine.markdown-rendered table,
+.magazine.markdown-source-view.mod-cm6 .cm-table-widget table {
+  border: none; border-radius: 0;
+  border-top: 2px solid var(--mz-ink); border-bottom: 1px solid var(--mz-ink);
+  font-family: var(--mz-sans); line-height: 1.6;
+}
+.magazine.markdown-rendered :is(th, td),
+.magazine.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) { padding: 0.65rem 1rem 0.65rem 0; background: none; }
+.magazine.markdown-rendered tbody tr:hover td { background: none; }
+/* Long addresses wrap instead of squeezing the other columns. */
+.magazine.markdown-rendered td code,
+.magazine.markdown-source-view.mod-cm6 .cm-table-widget td code { white-space: normal; word-break: normal; overflow-wrap: anywhere; font-size: 0.82em; }
+
+/* ---- Journal stories: "- **Label**：text" reads as paragraphs with run-in heads ---- */
+.magazine-issue .el-ul > ul { padding-left: 0; margin: 0; }
+.magazine-issue .el-ul > ul > li { list-style: none; margin: 0 0 1.15em; padding: 0; }
+.magazine-issue .el-ul > ul > li > p { margin: 0 0 0.8em; }
+.magazine-issue .el-ul > ul > li > .list-bullet { display: none; }
+.magazine-issue .el-ul > ul > li > strong:first-of-type,
+.magazine-issue .el-ul > ul > li > p:first-of-type > strong:first-child {
+  font-family: var(--mz-sans); font-size: 0.86em; font-weight: 700; color: var(--mz-accent);
+}
+
+/* ---- Key points: a two-column panel ---- */
+.magazine .el-h2:has(> h2:is([data-heading="Key points"], [data-heading="要点"])) + .el-ul > ul {
+  columns: 17rem 2; column-gap: 2.4rem; column-rule: 1px solid var(--mz-rule);
+  margin: 0; padding: 0;
+  font-family: var(--mz-sans); font-size: 0.88em; line-height: 1.65;
+}
+.magazine .el-h2:has(> h2:is([data-heading="Key points"], [data-heading="要点"])) + .el-ul > ul > li {
+  break-inside: avoid; list-style: none; margin: 0 0 0.9em; padding: 0;
+}
+.magazine .el-h2:has(> h2:is([data-heading="Key points"], [data-heading="要点"])) + .el-ul .list-bullet { display: none; }
+
+/* ---- Callouts made for articles: [!pull] quote, [!brief] box, [!columns] two-column text ---- */
+.magazine .callout:is([data-callout="pull"], [data-callout="brief"], [data-callout="columns"]) { border-radius: 0; box-shadow: none; mix-blend-mode: normal; }
+.magazine .callout[data-callout="pull"] {
+  margin: 2.4rem 0; padding: 1.3rem 0; background: none;
+  border: none; border-top: 1px solid var(--mz-ink); border-bottom: 1px solid var(--mz-ink);
+}
+.magazine .callout[data-callout="pull"] .callout-content { font: 700 1.5em/1.5 var(--mz-serif); color: var(--mz-accent); text-wrap: balance; }
+.magazine .callout[data-callout="pull"] .callout-content p { margin: 0; }
+.magazine .callout[data-callout="pull"] .callout-title { display: none; }
+.magazine .callout[data-callout="brief"] { margin: 2rem 0; padding: 1.2rem 1.4rem; border: none; border-top: 3px solid var(--mz-accent); background: var(--background-secondary) !important; /* the theme forces transparent */ }
+.magazine .callout[data-callout="brief"] .callout-content { font-family: var(--mz-sans); font-size: 0.88em; line-height: 1.7; }
+.magazine .callout[data-callout="columns"] { margin: 1.6rem 0; padding: 0; border: none; background: none; }
+.magazine .callout[data-callout="columns"] .callout-content { columns: 17rem 2; column-gap: 2.4rem; column-rule: 1px solid var(--mz-rule); font-size: 0.93em; }
+.magazine .callout[data-callout="columns"] .callout-content > p:first-child { margin-top: 0; }
+.magazine .callout:is([data-callout="brief"], [data-callout="columns"]) .callout-title { padding: 0 0 0.5rem; font-size: 1em; color: var(--mz-ink); }
+.magazine .callout:is([data-callout="brief"], [data-callout="columns"]) .callout-title-inner { font: 900 1.15em/1.4 var(--mz-serif); }
+.magazine .callout:is([data-callout="brief"], [data-callout="columns"]) .callout-icon { display: none; }
+
+/* ---- Quotes, pictures, links ---- */
+.magazine.markdown-rendered blockquote { border-left: none; padding-left: 1.6em; font-size: 1.05em; }
+.magazine.markdown-rendered img:not(.emoji) { border-radius: 0; }
+.magazine .image-embed[alt~="cover"], .magazine .image-embed[alt~="cover"] img, .magazine img[alt~="cover"] { display: block; width: 100%; }
+.magazine .mermaid { font-family: var(--mz-sans); }

@@ -1,0 +1,9 @@
+{
+  "id": "code-runner",
+  "name": "运行代码",
+  "version": "0.1.2",
+  "minAppVersion": "1.5.0",
+  "description": "python / shell 代码块下面的「运行」按钮用你的虚拟环境运行代码，结果和 matplotlib 图写进代码块下面的 [!output] callout；终端按钮在 iTerm2 里运行。",
+  "author": "dong",
+  "isDesktopOnly": true
+}

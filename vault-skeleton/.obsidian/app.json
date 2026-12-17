@@ -1,0 +1,20 @@
+{
+  "attachmentFolderPath": "./source",
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "promptDelete": false,
+  "alwaysUpdateLinks": true,
+  "readableLineLength": true,
+  "showLineNumber": false,
+  "rightToLeft": false,
+  "foldHeading": true,
+  "tabSize": 3,
+  "strictLineBreaks": false,
+  "showInlineTitle": true,
+  "vimMode": true
+}

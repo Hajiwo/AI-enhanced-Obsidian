@@ -1,0 +1,9 @@
+{
+  "id": "english",
+  "name": "英语词汇本",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "⌘⇧D 快速查词（回车=词典，⌘回车=AI 翻译），自动按词群存进英语笔记；重复查的词标 ⭐；FSRS 间隔复习，复习前 AI 先整理词群。",
+  "author": "dong",
+  "isDesktopOnly": true
+}

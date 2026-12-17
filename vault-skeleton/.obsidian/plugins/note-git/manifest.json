@@ -1,0 +1,9 @@
+{
+	"id": "note-git",
+	"name": "笔记版本（Note Git）",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "每篇笔记右上角一个 Git 按钮：查看修改差异、保存快照、查看历史版本、一键回滚。",
+	"author": "dong",
+	"isDesktopOnly": true
+}

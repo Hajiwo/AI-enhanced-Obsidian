@@ -1,0 +1,146 @@
+.sandbox-block {
+  margin: 0.4em 0 0.8em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+.sandbox-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px 2px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.sandbox-title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sandbox-bar .clickable-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sandbox-frame {
+  display: block;
+  width: 100%;
+  border: none;
+  background: var(--background-primary);
+}
+
+.sandbox-modal {
+  width: 92vw;
+  height: 88vh;
+  max-width: none;
+}
+
+.sandbox-modal .modal-content {
+  height: calc(100% - 3em);
+}
+
+.sandbox-modal .sandbox-frame {
+  height: 100%;
+}
+
+/* ```anim``` illustrations */
+.anim-block {
+  margin: 0.4em 0 0.8em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+.anim-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.anim-svg text {
+  font-family: var(--font-interface);
+}
+
+.anim-svg rect,
+.anim-svg circle,
+.anim-svg line,
+.anim-svg polyline,
+.anim-svg polygon,
+.anim-svg text {
+  transition: fill 0.5s, stroke 0.5s;
+}
+
+.anim-math {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-normal);
+}
+
+.anim-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.anim-caption {
+  flex: 1;
+  min-height: 1.5em;
+  font-size: var(--font-ui-small);
+}
+
+.anim-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.anim-controls .clickable-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.anim-counter {
+  min-width: 3em;
+  text-align: right;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.anim-errors {
+  padding: 6px 12px;
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+  font-family: var(--font-monospace);
+  white-space: pre-wrap;
+}
+
+/* ```manim``` */
+.manim-body { min-height: 60px; }
+.manim-video { display: block; width: 100%; background: #000; }
+.manim-status { padding: 18px 12px; color: var(--text-muted); font-size: var(--font-ui-small); }
+.manim-error { margin: 8px; white-space: pre-wrap; }
+.manim-body > button { margin: 0 8px 8px; }
+
+/* ![[page.html]]. The frame takes the theme's colour scheme: pages that support dark follow it,
+   plain pages get the browser's own white canvas. */
+.internal-embed.html-embed { display: block; width: 100%; }
+.html-embed .sandbox-block { max-width: 100%; }
+.html-embed-frame { display: block; width: 100%; border: none; color-scheme: light; }
+.theme-dark .html-embed-frame { color-scheme: dark; }
+.sandbox-modal .html-embed-frame { height: 100%; }

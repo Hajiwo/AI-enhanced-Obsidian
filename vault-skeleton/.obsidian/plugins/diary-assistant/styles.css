@@ -1,0 +1,58 @@
+/* 日记助手 — a calm chat. Theme variables only. */
+.da-view { display: flex; flex-direction: column; height: 100%; padding: 0 !important; }
+.da-head { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--background-modifier-border); }
+.da-title { font-weight: 600; font-size: var(--font-ui-medium, 14px); margin-right: auto; white-space: nowrap; }
+.da-model { max-width: 150px; font-size: var(--font-ui-smaller, 12px); }
+.da-speak.is-on { color: var(--interactive-accent); }
+
+.da-list { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px 8px; display: flex; flex-direction: column; gap: 12px; }
+.da-hello { margin: auto 8px; color: var(--text-muted); font-size: var(--font-ui-small, 13px); line-height: 1.6; text-align: center; }
+.da-hello-title { color: var(--text-normal); font-size: 1.1em; font-weight: 600; margin-bottom: 6px; }
+
+.da-msg { display: flex; flex-direction: column; max-width: 88%; }
+.da-me { align-self: flex-end; align-items: flex-end; }
+.da-ai { align-self: flex-start; align-items: flex-start; }
+.da-bubble { padding: 8px 12px; border-radius: 14px; font-size: var(--font-ui-small, 13.5px); line-height: 1.6; word-break: break-word; user-select: text; }
+.da-me .da-bubble { background: color-mix(in srgb, var(--interactive-accent) 18%, var(--background-primary)); color: var(--text-normal); border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.da-ai .da-bubble { background: var(--background-secondary); color: var(--text-normal); border-bottom-left-radius: 4px; }
+.da-ai .da-bubble > :first-child { margin-top: 0; }
+.da-ai .da-bubble > :last-child { margin-bottom: 0; }
+.da-ai .da-bubble :is(ul, ol) { padding-left: 1.3em; margin: 4px 0; }
+.da-ai .da-bubble p { margin: 4px 0; }
+.da-wait .da-bubble { color: var(--text-faint); font-style: italic; }
+.da-meta { margin: 3px 6px 0; font-size: 11px; color: var(--text-faint); }
+.da-sent { margin: 2px 6px 0; font-size: 11px; color: var(--text-faint); }
+.da-sent summary { cursor: pointer; list-style: none; }
+.da-sent summary::before { content: '▸ '; }
+.da-sent[open] summary::before { content: '▾ '; }
+.da-sent ul { margin: 2px 0 0; padding-left: 1.2em; }
+
+.da-card { margin-top: 6px; width: 100%; min-width: 220px; padding: 8px 10px; border: 1px solid var(--background-modifier-border); border-radius: 10px; background: var(--background-primary); font-size: var(--font-ui-smaller, 12px); }
+.da-card-top { display: flex; align-items: center; gap: 6px; color: var(--text-normal); font-weight: 600; }
+.da-card-icon { display: flex; color: var(--interactive-accent); }
+.da-card-icon svg { width: 14px; height: 14px; }
+.da-card-preview { margin-top: 4px; color: var(--text-muted); line-height: 1.5; white-space: pre-wrap; }
+.da-card-lines { margin-top: 4px; line-height: 1.5; }
+.da-card-lines .is-add { color: var(--color-green); }
+.da-card-lines .is-del { color: var(--color-red); text-decoration: line-through; }
+.da-card-btns { display: flex; gap: 6px; margin-top: 6px; }
+.da-card-btns button { height: 24px; padding: 0 10px; font-size: 12px; }
+.da-card.is-undone { opacity: 0.55; }
+
+.da-foot { flex: none; padding: 6px 10px calc(var(--status-bar-height, 22px) + 12px); border-top: 1px solid var(--background-modifier-border); }
+.da-follow { display: flex; align-items: flex-start; gap: 4px; margin-bottom: 6px; padding: 6px 8px; border-radius: 8px; background: var(--background-secondary); color: var(--text-muted); font-size: var(--font-ui-smaller, 12px); line-height: 1.5; }
+.da-follow-label { flex: none; color: var(--text-accent); }
+.da-follow-x { flex: none; margin-left: auto; padding: 2px; }
+.da-follow-x svg { width: 12px; height: 12px; }
+.da-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+button.da-chip { height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12px; background: transparent; border: 1px solid var(--background-modifier-border); box-shadow: none; color: var(--text-muted); cursor: pointer; }
+button.da-chip:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.da-input-row { display: flex; align-items: flex-end; gap: 4px; padding: 4px 4px 4px 10px; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-primary); }
+.da-input-row:focus-within { border-color: var(--interactive-accent); }
+textarea.da-input { flex: 1; min-height: 28px; max-height: 160px; resize: none; padding: 4px 0; border: none !important; background: transparent !important; box-shadow: none !important; font-size: var(--font-ui-small, 13.5px); line-height: 1.5; }
+.da-mic.is-rec { color: var(--color-red); }
+.da-mic[disabled] svg { animation: da-spin 1.2s linear infinite; }
+@keyframes da-spin { to { transform: rotate(360deg); } }
+.da-send { color: var(--interactive-accent); }
+.is-busy .da-send { opacity: 0.4; pointer-events: none; }
+textarea.da-exclude { width: 100%; min-width: 260px; }

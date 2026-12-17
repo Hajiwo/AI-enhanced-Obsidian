@@ -1,0 +1,9 @@
+{
+  "id": "ai-hub",
+  "name": "插件管理（AI 中枢）",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "自制插件的管理页：启用状态、模型、用量、体检、git 版本保护。",
+  "author": "dong",
+  "isDesktopOnly": true
+}

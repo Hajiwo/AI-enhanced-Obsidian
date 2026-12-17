@@ -1,0 +1,19 @@
+{
+  "theme": "obsidian",
+  "textFontFamily": "",
+  "translucency": false,
+  "accentColor": "#c81518",
+  "cssTheme": "Swiss",
+  "baseFontSize": 19,
+  "interfaceFontFamily": "Inter",
+  "monospaceFontFamily": "Source Code Pro",
+  "showViewHeader": true,
+  "nativeMenus": true,
+  "baseFontSizeAction": true,
+  "enabledCssSnippets": [
+    "autohide-bars",
+    "notes-polish",
+    "eye-care",
+    "magazine"
+  ]
+}

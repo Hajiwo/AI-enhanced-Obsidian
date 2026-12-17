@@ -1,0 +1,9 @@
+{
+  "id": "course-index",
+  "name": "课程索引",
+  "version": "0.7.0",
+  "minAppVersion": "1.5.0",
+  "description": "主题文件夹（slides / exercises / notes / others）和固定格式的索引：新建笔记、拖入文件自动识别归类、自动归档；课程索引笔记里的「更新资料」按钮把文件夹里新下载的讲义加进表格并嵌入 PDF；「生成笔记」让本机的 claude -p 按已有笔记的风格给缺笔记的讲写笔记。",
+  "author": "dong",
+  "isDesktopOnly": true
+}

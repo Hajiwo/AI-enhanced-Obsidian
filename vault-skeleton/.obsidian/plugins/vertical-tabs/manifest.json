@@ -1,0 +1,9 @@
+{
+  "id": "vertical-tabs",
+  "name": "竖排标签页",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Chrome-style vertical tabs on the left of the editing area: tab groups, pinned tabs, tab search.",
+  "author": "dong",
+  "isDesktopOnly": true
+}

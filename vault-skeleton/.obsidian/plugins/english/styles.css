@@ -1,0 +1,36 @@
+/* 英语词汇本 */
+.en-lookup { width: min(640px, 92vw); }
+.en-lookup .en-input { width: 100%; font-size: 1.2em; padding: 8px 10px; }
+.en-lookup .en-hint { color: var(--text-faint); font-size: var(--font-ui-smaller); margin: 6px 2px 10px; }
+.en-lookup .en-result { max-height: 60vh; overflow-y: auto; }
+.en-lookup .en-wait { color: var(--text-muted); }
+.en-lookup .en-error { color: var(--text-error); }
+.en-lookup .en-seen { color: var(--color-orange); font-weight: 600; margin-bottom: 6px; }
+.en-lookup .en-saved { color: var(--text-success); font-size: var(--font-ui-small); margin-top: 8px; }
+
+.en-review { width: min(620px, 92vw); }
+.en-review .en-progress { color: var(--text-faint); font-size: var(--font-ui-smaller); text-align: right; }
+.en-review .en-term { font-size: 1.6em; font-weight: 700; text-align: center; margin: 18px 0 4px; }
+.en-review .en-meta { text-align: center; color: var(--text-muted); font-size: var(--font-ui-small); margin-bottom: 14px; }
+.en-review .en-back { max-height: 50vh; overflow-y: auto; }
+.en-review .en-related { color: var(--text-accent); font-size: var(--font-ui-small); margin-top: 8px; }
+.en-review .en-buttons { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.en-review .en-g1 { color: var(--color-red); }
+.en-review .en-g2 { color: var(--color-orange); }
+.en-review .en-g3 { color: var(--color-green); }
+.en-review .en-g4 { color: var(--color-blue); }
+
+.en-dash .en-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.en-dash .en-actions button { display: inline-flex; align-items: center; gap: 6px; }
+.en-dash .en-actions button svg { width: 16px; height: 16px; }
+.en-dash .en-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 8px; }
+.en-dash .en-stat { background: var(--background-secondary); border-radius: 10px; padding: 10px; text-align: center; }
+.en-dash .en-num { font-size: 1.6em; font-weight: 700; }
+.en-dash .en-label { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.en-dash h4 { margin: 16px 0 6px; }
+.en-dash .en-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.en-dash .en-chip { background: var(--background-modifier-hover); border-radius: 12px; padding: 2px 10px; text-decoration: none; font-size: var(--font-ui-small); }
+.en-dash .en-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.en-dash .en-group { display: flex; justify-content: space-between; padding: 4px 10px; border-radius: 8px; background: var(--background-secondary); font-size: var(--font-ui-small); }
+.en-dash .en-group.is-empty { opacity: .55; }
+.en-dash .en-count { color: var(--text-muted); }
