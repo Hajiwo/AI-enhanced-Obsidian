@@ -1,6 +1,6 @@
 # AI Enhanced Obsidian
 
-A curated, note-free **Obsidian workstation skeleton** combining **19 custom AI & learning plugins**, **12 core community plugins**, the **Swiss** (and **Minimal**) theme, **4 custom CSS snippets**, and a clean **6-domain knowledge architecture** — ready to bootstrap on any machine with one command.
+A curated, note-free **Obsidian workstation skeleton** combining **19 custom AI & learning plugins**, **12 core community plugins**, the **Swiss** (and **Minimal**) theme, **4 custom CSS snippets**, and a minimal, unopinionated vault layout — ready to bootstrap on any machine with one command.
 
 ---
 
@@ -11,7 +11,7 @@ flowchart TD
     L4["Layer 4: 19 Custom Plugins (AI Ops, Margin Notes, STEM, Concept Graph, Git)"]
     L3["Layer 3: 12 Community Plugins (Omnisearch, Dataview, Templater, Excalidraw, PDF++, MCP)"]
     L2["Layer 2: Visual Shell (Swiss + Minimal themes, 4 CSS snippets, Vim & hotkeys)"]
-    L1["Layer 1: 6-Domain Vault Skeleton (1 学习 .. 6 思考, Templates, AI Skills, Note Regulation)"]
+    L1["Layer 1: Minimal Vault Skeleton (Home, Tasks, Checkpoints, AI Note Rules, System/)"]
     L4 --> L3 --> L2 --> L1
 ```
 
@@ -26,7 +26,7 @@ cd AI-enhanced-Obsidian
 ```
 
 What `setup.sh` does:
-1. Copies the sanitized `vault-skeleton/` (configs, themes, CSS snippets, 19 custom plugins, templates, AI skills, and empty 6-domain folders) to your target path.
+1. Copies the sanitized `vault-skeleton/` (configs, themes, CSS snippets, 19 custom plugins, templates, AI skills, and starter anchor files) to your target path — without imposing any rigid folder hierarchy on your notes.
 2. Automatically downloads the latest releases of all **12 community plugins** from the official Obsidian registry (`scripts/install-community-plugins.py`).
 3. Initializes `git` in the new vault (so `note-git` works immediately).
 4. Checks optional local dependencies (`git`, `python3`, `claude` CLI, `ffmpeg`).
@@ -58,7 +58,7 @@ Then open Obsidian -> **Open folder as vault** -> select your new folder -> **Tr
 | | `sandbox` | Interactive `sandbox` blocks (p5.js, Three.js, Matter.js, Plotly, lil-gui) |
 | | `english` | `⌘⇧D` dictionary/AI lookup, word-cluster notes, and FSRS spaced repetition |
 | **Workflow & Git** | `current-work` | `current-work` dashboard cards with links and progress bars on `Home.md` |
-| | `checkpoints` | `⌘⇧S` topic resume log (`3 生活/checkpoints.md`) |
+| | `checkpoints` | `⌘⇧S` topic resume log (`checkpoints.md`) |
 | | `note-git` | Per-note Git diff, snapshot, history viewer, and one-click rollback |
 
 ### Community Plugins (12, auto-installed via `setup.sh`)
@@ -73,17 +73,19 @@ Then open Obsidian -> **Open folder as vault** -> select your new folder -> **Tr
 
 ## Vault Skeleton Structure
 
+Keep your own note organization (PARA, Zettelkasten, flat, or topic-based) — the skeleton only ships the minimal files needed by the plugins:
+
 ```text
 vault-skeleton/
-├── Home.md                         # Starter Home dashboard
-├── Current work.md                 # Starter task board
-├── claude note regulation.md       # Shared AI note-writing guidelines
-├── 1 学习/                          # Courses, knowledge notes, concept network, English
-├── 2 项目与求职/                     # Projects & career
-├── 3 生活/                          # Writing, diary, checkpoints.md
-├── 4 收藏/                          # Clippings & inbox
-├── 5 系统/                          # Templates, Excalidraw, AI Skills, plugin guides
-└── 6 思考/                          # Reflections & ideas
+├── .obsidian/                  # Configs, Swiss & Minimal themes, 4 CSS snippets, 19 custom plugins
+├── Home.md                     # Starter Home dashboard
+├── Current work.md             # Starter task board
+├── checkpoints.md              # Starter checkpoints log
+├── claude note regulation.md   # Shared AI note-writing guidelines
+└── System/
+    ├── templates/              # Starter note templates
+    ├── skills/                 # AI learning & workflow skills
+    └── Excalidraw/             # Default Excalidraw directory
 ```
 
 ---

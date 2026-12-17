@@ -100,5 +100,5 @@ Next steps:
   1. Open Obsidian -> "Open folder as vault" -> select: $TARGET_DIR
   2. When prompted, click "Trust author and enable plugins" (turn off Restricted Mode).
   3. Open the AI Hub plugin settings to add your Gemini API key (and check Claude CLI status).
-  4. Review "claude note regulation.md" and "5 系统/使用说明与示例/" for plugin guides & hotkeys.
+  4. Review "claude note regulation.md" and "System/" for templates and AI skills.
 EOF

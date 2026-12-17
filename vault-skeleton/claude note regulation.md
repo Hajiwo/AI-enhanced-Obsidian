@@ -1,13 +1,11 @@
 [[Home]]
-[[插件管理 使用说明]]
 
-
-> [!info] 笔记规范：Claude 写笔记时照这里做
-> 这些规则会发给所有写笔记的 Claude：生成课程笔记、按资源更新、⌘⇧L 询问、⌘⇧K 处理选中内容、Claude 任务面板（Gemini 也用）。改完保存，下一次生成就生效，不用重启。
-> - 规则用英文写效果最稳，中文也行；一行一条，按 `##` 分组。
-> - 这个框和 `%% … %%` 里的内容不会发给 Claude，可以写给自己看的备注。
-> - 输出格式（只输出 Markdown、属性怎么写、计划 JSON）由插件自己管，不用写在这里。
-> - 删掉这个文件就恢复插件内置的默认规则。
+> [!info] Note Regulation: Shared Rules for AI-Generated Notes
+> These rules are sent to all AI note-writing commands (course note generation, resource updates, `⌘⇧L` Ask Claude, `⌘⇧K` selection instructions, and the Claude Task panel). Save changes and they take effect on the next run — no restart required.
+> - One rule per line, grouped by `##` headings.
+> - This callout and `%% ... %%` comments are stripped before sending to the model.
+> - Output structure (Markdown-only, frontmatter, plan JSON) is handled automatically by the plugins.
+> - Delete this file to fall back to each plugin's built-in defaults.
 
 ## Language
 

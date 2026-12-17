@@ -32,11 +32,14 @@ EXCLUDED_NAMES = {
     "__pycache__", "cache", "manim-cache", "data", "node_modules"
 }
 
-# Sync core .obsidian JSON configs
-for fn in ["app.json", "appearance.json", "canvas.json", "core-plugins.json", "graph.json", "templates.json", "types.json"]:
+# Sync core .obsidian JSON configs (keep templates.json pointing to System/templates)
+for fn in ["app.json", "appearance.json", "canvas.json", "core-plugins.json", "graph.json", "types.json"]:
     sp = os.path.join(OBS_SRC, fn)
     if os.path.exists(sp):
         shutil.copy2(sp, os.path.join(OBS_DST, fn))
+with open(os.path.join(OBS_DST, "templates.json"), "w", encoding="utf-8") as f:
+    json.dump({"folder": "System/templates"}, f, indent=2)
+    f.write("\n")
 
 # Sync hotkeys.json (sanitized)
 with open(os.path.join(OBS_SRC, "hotkeys.json"), encoding="utf-8") as f:
